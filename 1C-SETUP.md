@@ -18,10 +18,11 @@
 
 | Програма | Для чого | Стан |
 |---|---|---|
-| Git for Windows (або PortableGit/MinGit у профіль користувача) | версіонування проєкту, `db-load-git` | ❌ немає: проксі організації блокує завантаження з GitHub. Поставити адміністратор або з дозволеного джерела |
-| BSL Language Server (`bsl-language-server_win.zip` → `tools\bsl-language-server\`) | MCP `bsl-ls`, статичний аналіз BSL. Збірка Windows самодостатня | ❌ немає |
-| OneScript 2.2 + `opm install vanessa-runner` | MCP `vrunner`, BDD-прогони (`tools\vanessa\run-vrunner.py`) | ❌ немає |
-| Vanessa-Automation single-EPF + Vanessa-ADD | BDD-сценарії в клієнті (`tools\vanessa\run-vanessa.py`, `build-bddrunner-uk.py`) | ❌ немає |
+| Git (MinGit 2.56.0.4) | версіонування проєкту, `db-load-git` | ✅ `C:\Tools\MinGit-2.56.0.4\cmd` (у PATH користувача; SHA256 збігся з офіційним релізом). Репозиторій проєкту створено 06.11.2026 |
+| BSL Language Server (`bsl-language-server_win.zip` → `tools\bsl-language-server\`) | MCP `bsl-ls`, статичний аналіз BSL. Збірка Windows самодостатня | ❌ у `distr\` лежить **архів вихідного коду** (`bsl-language-server-1.1.0-rc.8.zip`), його треба збирати JDK 17 + Gradle з інтернету. Потрібен саме `bsl-language-server_win.zip` з розділу Assets релізу |
+| OneScript 2.2 + `opm install vanessa-runner` | MCP `vrunner`, BDD-прогони (`tools\vanessa\run-vrunner.py`) | ❌ немає дистрибутива (`oscript.io` закритий проксі) |
+| Vanessa-ADD 6.9.5 | `bddRunner.epf`, `xddTestRunner.epf` (`build-bddrunner-uk.py`) | ✅ `C:\Tools\add\6.9.5\content`; перевірено: 8.3.13 відкриває `bddRunner.epf` |
+| Vanessa-Automation single-EPF | BDD-сценарії в клієнті (`tools\vanessa\run-vanessa.py`) | ❌ у `distr\` — **вихідний код** (формат 2.10 = 8.3.17+, збірка через OneScript з інтернету). Потрібен `vanessa-automation-single.*.zip` з Assets релізу, причому версія, що відкривається на 8.3.13 (EPF, збережені новішою платформою, 8.3.13 не відкриває) |
 | Java 8 | не потрібна (є, але BSL LS її не вимагає) | — |
 
 ## Чого не потрібно
