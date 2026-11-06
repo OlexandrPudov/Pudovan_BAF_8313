@@ -7,7 +7,7 @@
     jUnit у tmp\vanessa\, друкує зведення (скільки тестів / падінь) і повертає
     код виходу 1, якщо є падіння.
 
-    Потрібні: OneScript 2.2.0 (`C:\Tools\oscript-2.2.0\bin` у PATH),
+    Потрібні: OneScript 2.2.0 (`P:\o.pudov\1С8313\tools\oscript-2.2.0\bin` у PATH),
     пакети `vanessa-runner` 3.0.2 і `add` (ставляться `opm install`).
     Кроки Gherkin — з бібліотек ADD (`lib\add\features\libraries`).
 
@@ -50,7 +50,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$oscriptBin = 'C:\Tools\oscript-2.2.0\bin'
+$oscriptBin = 'P:\o.pudov\1С8313\tools\oscript-2.2.0\bin'
 $vrunner = Join-Path $oscriptBin 'vrunner.bat'
 if (-not (Test-Path -LiteralPath $vrunner)) { throw "Не знайдено vrunner: $vrunner" }
 
@@ -67,11 +67,11 @@ if ($Base -like '/*' -or $Base -like '/S*') {
 }
 
 if (-not $BddRunnerPath) {
-    # Спершу ADD 6.9.5 із C:\Tools\add: це робочий bddRunner, до того ж із
+    # Спершу ADD 6.9.5 із P:\o.pudov\1С8313\tools\add: це робочий bddRunner, до того ж із
     # українськими підписами (див. tools\vanessa\build-bddrunner-uk.ps1).
     # bddRunner із пакета opm (lib\add, ADD 6.8.0) дає порожній прогін.
     $candidates = @(
-        'C:\Tools\add\6.9.5\content\bddRunner.epf'
+        'P:\o.pudov\1С8313\tools\add\6.9.5\content\bddRunner.epf'
         (Join-Path (Split-Path -Parent $oscriptBin) 'lib\add\bddRunner.epf')
     )
     foreach ($candidate in $candidates) {

@@ -34,7 +34,7 @@ param(
     [string]$OutputDir = '',
 
     # Повний шлях до vanessa-automation-single.epf
-    [string]$VaPath = 'C:\Tools\vanessa-automation\1.2.043.45\vanessa-automation-single.epf',
+    [string]$VaPath = 'P:\o.pudov\1С8313\tools\vanessa-automation\vanessa-automation-single.epf',
 
     # Готовий VAParams.json (тоді -FeaturePath/-Tags ігноруються)
     [string]$ParamsFile = '',
@@ -49,7 +49,7 @@ param(
     [string]$PlatformBin = 'C:\Program Files (x86)\1cv8\8.3.13.1809\bin',
 
     # Бібліотеки кроків (features\libraries) з пакета ADD
-    [string]$LibrariesPath = 'C:\Tools\add\6.9.5\content\features\libraries',
+    [string]$LibrariesPath = 'P:\o.pudov\1С8313\tools\add\6.9.5\content\features\libraries',
 
     [int]$TimeoutSec = 900,
 

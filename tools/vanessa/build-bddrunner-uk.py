@@ -49,7 +49,7 @@ def run_py(script, args):
 
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument("-AddPath", dest="AddPath", default="C:\\Tools\\add\\6.9.5\\content")
+    parser.add_argument("-AddPath", dest="AddPath", default=os.path.join(os.path.dirname(HERE), "add", "6.9.5", "content"))
     parser.add_argument("-V8Path", dest="V8Path", default="C:\\Program Files (x86)\\1cv8\\8.3.13.1809\\bin")
     parser.add_argument("-Base", dest="Base", default="P:\\o.pudov\\Acc_copy")
     parser.add_argument("-User", dest="User", default="")

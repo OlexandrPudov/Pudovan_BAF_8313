@@ -6,6 +6,10 @@ work/
 # --- Скачувані бінарники (відновлюються скриптами, не версіонуються) ---
 tools/node/
 tools/bsl-language-server/
+tools/git/
+tools/add/
+tools/oscript-2.2.0/
+tools/vanessa-automation/
 tools/query_console_vscode/
 
 # --- Артефакти збірки ---

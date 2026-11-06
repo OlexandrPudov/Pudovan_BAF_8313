@@ -39,7 +39,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$AddPath = 'C:\Tools\add\6.9.5\content',
+    [string]$AddPath = 'P:\o.pudov\1С8313\tools\add\6.9.5\content',
     [string]$V8Path = 'C:\Program Files (x86)\1cv8\8.3.13.1809\bin',
     [string]$Base = 'P:\o.pudov\Acc_copy',
     [string]$User = '',

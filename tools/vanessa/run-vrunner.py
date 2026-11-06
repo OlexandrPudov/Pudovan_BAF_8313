@@ -7,7 +7,7 @@ Python-двійник run-vrunner.ps1 (функціонально ідентич
 jUnit у tmp\\vanessa\\, друкує зведення (скільки тестів / падінь) і повертає
 код виходу 1, якщо є падіння.
 
-Потрібні: OneScript 2.2.0 (`C:\\Tools\\oscript-2.2.0\\bin` у PATH),
+Потрібні: OneScript 2.2.0 (`tools\\oscript-2.2.0\\bin` проєкту у PATH),
 пакети `vanessa-runner` 3.0.2 і `add` (ставляться `opm install`).
 Кроки Gherkin — з бібліотек ADD (`lib\\add\\features\\libraries`).
 
@@ -27,7 +27,8 @@ import time
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OSCRIPT_BIN = "C:\\Tools\\oscript-2.2.0\\bin"
+TOOLS_DIR = os.path.dirname(HERE)  # P:\o.pudov\1С8313\tools
+OSCRIPT_BIN = os.path.join(TOOLS_DIR, "oscript-2.2.0", "bin")
 
 
 class ScriptError(Exception):
@@ -112,11 +113,11 @@ def main():
 
     bdd_runner = args.BddRunnerPath
     if not bdd_runner:
-        # Спершу ADD 6.9.5 із C:\Tools\add: це робочий bddRunner, до того ж із
+        # Спершу ADD 6.9.5 із tools\add проєкту: це робочий bddRunner, до того ж із
         # українськими підписами (див. tools\vanessa\build-bddrunner-uk.py).
         # bddRunner із пакета opm (lib\add, ADD 6.8.0) дає порожній прогін.
         candidates = [
-            "C:\\Tools\\add\\6.9.5\\content\\bddRunner.epf",
+            os.path.join(TOOLS_DIR, "add", "6.9.5", "content", "bddRunner.epf"),
             os.path.join(os.path.dirname(oscript_bin), "lib", "add", "bddRunner.epf"),
         ]
         for candidate in candidates:

@@ -69,7 +69,7 @@ def main():
     parser.add_argument("-OutputDir", dest="OutputDir", default="")
     # Повний шлях до vanessa-automation-single.epf
     parser.add_argument("-VaPath", dest="VaPath",
-                        default="C:\\Tools\\vanessa-automation\\1.2.043.45\\vanessa-automation-single.epf")
+                        default=os.path.join(os.path.dirname(HERE), "vanessa-automation", "vanessa-automation-single.epf"))
     # Готовий VAParams.json (тоді -FeaturePath/-Tags ігноруються)
     parser.add_argument("-ParamsFile", dest="ParamsFile", default="")
     # Фільтр за тегами, через кому
@@ -79,7 +79,7 @@ def main():
     # Каталог bin платформи 1С
     parser.add_argument("-PlatformBin", dest="PlatformBin", default="C:\\Program Files (x86)\\1cv8\\8.3.13.1809\\bin")
     # Бібліотеки кроків (features\libraries) з пакета ADD
-    parser.add_argument("-LibrariesPath", dest="LibrariesPath", default="C:\\Tools\\add\\6.9.5\\content\\features\\libraries")
+    parser.add_argument("-LibrariesPath", dest="LibrariesPath", default=os.path.join(os.path.dirname(HERE), "add", "6.9.5", "content", "features", "libraries"))
     parser.add_argument("-TimeoutSec", dest="TimeoutSec", type=int, default=900)
     # Показати командний рядок і шляхи, нічого не запускаючи
     parser.add_argument("-DryRun", dest="DryRun", action="store_true")
