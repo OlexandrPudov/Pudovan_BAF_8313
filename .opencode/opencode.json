@@ -6,7 +6,7 @@
   "lsp": {
     "bsl-language-server": {
       "command": [
-        "P:/o.pudov/1С8313/tools/bsl-language-server/1.1.0-rc.7/bsl-language-server.exe",
+        "P:/o.pudov/1С8313/tools/bsl-language-server/1.0.7/bsl-language-server.exe",
         "lsp"
       ],
       "extensions": [".bsl", ".os"]
@@ -22,7 +22,7 @@
       "bsl-ls": {
         "type": "local",
         "command": [
-          "P:/o.pudov/1С8313/tools/bsl-language-server/1.1.0-rc.7/bsl-language-server.exe",
+          "P:/o.pudov/1С8313/tools/bsl-language-server/1.0.7/bsl-language-server.exe",
           "mcp"
         ],
         "cwd": "P:/o.pudov/1С8313/src/acc",

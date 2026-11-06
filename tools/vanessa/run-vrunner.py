@@ -7,7 +7,7 @@ Python-двійник run-vrunner.ps1 (функціонально ідентич
 jUnit у tmp\\vanessa\\, друкує зведення (скільки тестів / падінь) і повертає
 код виходу 1, якщо є падіння.
 
-Потрібні: OneScript 2.2.0 (`tools\\oscript-2.2.0\\bin` проєкту у PATH),
+Потрібні: OneScript 2.2.1 (`tools\\oscript-2.2.1\\bin` проєкту у PATH),
 пакети `vanessa-runner` 3.0.2 і `add` (ставляться `opm install`).
 Кроки Gherkin — з бібліотек ADD (`lib\\add\\features\\libraries`).
 
@@ -28,7 +28,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS_DIR = os.path.dirname(HERE)  # P:\o.pudov\1С8313\tools
-OSCRIPT_BIN = os.path.join(TOOLS_DIR, "oscript-2.2.0", "bin")
+OSCRIPT_BIN = os.path.join(TOOLS_DIR, "oscript-2.2.1", "bin")
 
 
 class ScriptError(Exception):
@@ -96,7 +96,7 @@ def main():
     if not os.path.exists(vrunner):
         raise ScriptError(
             f"Не знайдено vrunner: {vrunner}\n"
-            f"OneScript / vanessa-runner не встановлено — потрібні OneScript 2.2.0 у {oscript_bin} "
+            f"OneScript / vanessa-runner не встановлено — потрібні OneScript 2.2.1 у {oscript_bin} "
             f"і пакети vanessa-runner та add (opm install)")
 
     os.environ["Path"] = oscript_bin + ";" + env_path("Machine") + ";" + env_path("User")

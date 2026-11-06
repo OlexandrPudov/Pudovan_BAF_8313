@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "bsl-ls-acc": {
+      "type": "stdio",
+      "command": "cmd.exe",
+      "args": ["/c", "tools\\mcp\\bsl-ls-mcp.cmd", "acc"]
+    },
+    "bsl-ls-ut": {
+      "type": "stdio",
+      "command": "cmd.exe",
+      "args": ["/c", "tools\\mcp\\bsl-ls-mcp.cmd", "ut"]
+    }
+  }
+}

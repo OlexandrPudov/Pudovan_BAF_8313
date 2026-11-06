@@ -4,7 +4,7 @@
 звіт — `docs\env-8313.md`). Запускати з `P:\o.pudov\1С8313`, а не з UNC-шляху `\\netstar2\…`.
 
 **Усі програми ставляться лише в `tools\` цього проєкту** (Git → `tools\git\`, ADD →
-`tools\add\6.9.5\content\`, OneScript → `tools\oscript-2.2.0\`, VA →
+`tools\add\6.9.5\content\`, OneScript → `tools\oscript-2.2.1\`, VA →
 `tools\vanessa-automation\vanessa-automation-single.epf`, BSL LS → `tools\bsl-language-server\`).
 Скрипти шукають їх саме там. Дистрибутиви кладіть у `distr\`.
 
@@ -24,8 +24,9 @@
 | Програма | Для чого | Стан |
 |---|---|---|
 | Git (MinGit 2.56.0.4) | версіонування проєкту, `db-load-git` | ✅ `tools\git\MinGit-2.56.0.4\cmd` (у PATH користувача; SHA256 збігся з офіційним релізом). Репозиторій проєкту створено 06.11.2026 |
-| BSL Language Server (`bsl-language-server_win.zip` → `tools\bsl-language-server\`) | MCP `bsl-ls`, статичний аналіз BSL. Збірка Windows самодостатня | ❌ у `distr\` лежить **архів вихідного коду** (`bsl-language-server-1.1.0-rc.8.zip`), його треба збирати JDK 17 + Gradle з інтернету. Потрібен саме `bsl-language-server_win.zip` з розділу Assets релізу |
-| OneScript 2.2 + `opm install vanessa-runner` | MCP `vrunner`, BDD-прогони (`tools\vanessa\run-vrunner.py`) | ❌ немає дистрибутива (`oscript.io` закритий проксі) |
+| BSL Language Server (`bsl-language-server_win.zip` → `tools\bsl-language-server\`) | MCP `bsl-ls`, статичний аналіз BSL. Збірка Windows самодостатня | ✅ **1.0.7** у `tools\bsl-language-server\1.0.7\` (SHA256 збігся з релізом). MCP для Claude Code — `.mcp.json` → `tools\mcp\bsl-ls-mcp.cmd acc|ut` (сервери `bsl-ls-acc`, `bsl-ls-ut`); для OpenCode — `.opencode\opencode.json`. Перевірено: старт ~16 с на `src\ut` |
+| OneScript 2.2.1 | рушій для vanessa-runner | ✅ `tools\oscript-2.2.1\` (`oscript -version` → 2.2.1; exe не підписаний, завантажено з oscript.io) |
+| Пакети OneScript `vanessa-runner`, `add` (+ ~20 залежностей: autumn, v8runner, ibcmdrunner, v8find, autumn-mcp…) | MCP `vrunner`, BDD-прогони (`tools\vanessa\run-vrunner.py`) | ❌ `hub.oscript.io` закритий проксі. Потрібна тека `lib` з OneScript 2.2.1, у який на комп'ютері з інтернетом виконано `opm install vanessa-runner` і `opm install add` |
 | Vanessa-ADD 6.9.5 | `bddRunner.epf`, `xddTestRunner.epf` (`build-bddrunner-uk.py`) | ✅ `tools\add\6.9.5\content`; перевірено: 8.3.13 відкриває `bddRunner.epf` |
 | Vanessa-Automation single-EPF | BDD-сценарії в клієнті (`tools\vanessa\run-vanessa.py`) | ❌ у `distr\` — **вихідний код** (формат 2.10 = 8.3.17+, збірка через OneScript з інтернету). Потрібен `vanessa-automation-single.*.zip` з Assets релізу, причому версія, що відкривається на 8.3.13 (EPF, збережені новішою платформою, 8.3.13 не відкриває) |
 | Java 8 | не потрібна (є, але BSL LS її не вимагає) | — |

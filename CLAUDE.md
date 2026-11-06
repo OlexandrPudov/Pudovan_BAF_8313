@@ -13,7 +13,7 @@
   - якщо трапиться скрипт лише з `.ps1`, сказати про це користувачу й не шукати обхідних шляхів
     (можна перенести на Python, як інші, за `docs\python-porting-guide.md`).
 - **Усі програми встановлюються лише в `P:\o.pudov\1С8313\tools\`** (не в `C:\Tools`,
-  не в `Program Files`, не в профіль): `tools\git\`, `tools\add\`, `tools\oscript-2.2.0\`,
+  не в `Program Files`, не в профіль): `tools\git\`, `tools\add\`, `tools\oscript-2.2.1\`,
   `tools\vanessa-automation\`, `tools\bsl-language-server\`. Дистрибутиви — у `distr\`.
 - Git — MinGit у `tools\git\MinGit-2.56.0.4\cmd` (у PATH користувача; у вже відкритій консолі
   може бути потрібно `$env:Path += ";P:\o.pudov\1С8313\tools\git\MinGit-2.56.0.4\cmd"`). Проєкт — Git-репозиторій;
