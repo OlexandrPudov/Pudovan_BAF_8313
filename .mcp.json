@@ -9,6 +9,11 @@
       "type": "stdio",
       "command": "cmd.exe",
       "args": ["/c", "tools\\mcp\\bsl-ls-mcp.cmd", "ut"]
+    },
+    "vrunner": {
+    "type": "stdio",
+    "command": "cmd.exe",
+    "args": ["/c", "tools\\mcp\\vrunner-mcp.cmd"]
     }
   }
 }
