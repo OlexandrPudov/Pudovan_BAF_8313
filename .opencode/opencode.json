@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    ".claude/skills"
+  ],
+  "lsp": {
+    "bsl-language-server": {
+      "command": [
+        "P:/o.pudov/1С8313/tools/bsl-language-server/1.1.0-rc.7/bsl-language-server.exe",
+        "lsp"
+      ],
+      "extensions": [".bsl", ".os"]
+    }
+  },
+  "mcp": {
+    "timeout": {
+      "startup": 60000,
+      "catalog": 60000,
+      "execution": 600000
+    },
+    "servers": {
+      "bsl-ls": {
+        "type": "local",
+        "command": [
+          "P:/o.pudov/1С8313/tools/bsl-language-server/1.1.0-rc.7/bsl-language-server.exe",
+          "mcp"
+        ],
+        "cwd": "P:/o.pudov/1С8313/src/acc",
+        "protocol": "legacy",
+        "timeout": {
+          "startup": 180000,
+          "catalog": 180000,
+          "execution": 900000
+        }
+      },
+      "vrunner": {
+        "type": "local",
+        "command": [
+          "P:/o.pudov/1С8313/tools/mcp/vrunner-mcp.cmd"
+        ],
+        "cwd": "P:/o.pudov/1С8313",
+        "timeout": {
+          "startup": 120000,
+          "catalog": 120000,
+          "execution": 900000
+        }
+      }
+    }
+  }
+}

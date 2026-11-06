@@ -1,0 +1,26 @@
+# Байтова точність: XML/BSL/MXL-вигрузки 1С чутливі до кінців рядків,
+# тому Git не має нічого нормалізувати — зберігаємо як є
+* -text
+
+# Єдиний виняток: bash-скрипти мусять лишатися з LF
+*.sh text eol=lf
+
+# Двійкові артефакти 1С, зображення й архіви (явно, щоб diff не намагався їх читати)
+*.epf   binary
+*.erf   binary
+*.cf    binary
+*.cfe   binary
+*.dt    binary
+*.bin   binary
+*.mxl   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.bmp   binary
+*.ico   binary
+*.gif   binary
+*.zip   binary
+*.7z    binary
+*.exe   binary
+*.dll   binary
+*.pdf   binary

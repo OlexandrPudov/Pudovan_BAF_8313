@@ -1,0 +1,63 @@
+﻿# --- Генероване та тимчасове ---
+.cache/
+tmp/
+work/
+
+# --- Скачувані бінарники (відновлюються скриптами, не версіонуються) ---
+tools/node/
+tools/bsl-language-server/
+tools/query_console_vscode/
+
+# --- Артефакти збірки ---
+tools/vanessa/bin/
+
+# --- Залежності та кеші мов ---
+node_modules/
+__pycache__/
+*.pyc
+
+# --- junction skills/ → .opencode/skills (тільки кореневий): Git не зберігає
+#     junction як посилання, а ті самі файли вже є в .opencode/skills/ ---
+/skills/
+
+# --- Логи ---
+*.log
+
+# --- Playwright: звіти, трасування, відео з прогонів ---
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# --- Облікові дані: не комітити нікуди назовні (див. AGENTS.md) ---
+tools/*-conn.txt
+.dev.env
+*.env
+
+# --- Сміття Windows і редакторів ---
+Thumbs.db
+desktop.ini
+*.tmp
+.vs/
+.idea/
+
+# --- Резервні копії ---
+*.bak
+*.bak_*
+
+# --- Синтакс-Помічник 8.3: генеровані артефакти (21 МБ, перебудова за 1 хв) ---
+tools/platform-api-83/index.json
+tools/platform-api-83/text.jsonl
+tmp/hbk-raw/
+tmp/hbk-html/
+
+# --- 1С8313 ---
+# вигрузки баз (великі, відновлюються tools/setup-8313.py)
+/src/
+# дистрибутиви та zip-копії
+/distr/
+/backup/
+# Синтакс-Помічник 8.3.13 і його розпаковка
+tools/platform-api-83/hbk/
+tools/platform-api-83/tmp/
+*.orig

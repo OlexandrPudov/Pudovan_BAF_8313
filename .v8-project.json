@@ -1,0 +1,48 @@
+{
+  "v8path": "P:\\o.pudov\\1С8313\\tools\\v8shim",
+  "platformVersion": "8.3.13",
+  "editingAllowedCheck": "warn",
+  "databases": [
+    {
+      "id": "acc",
+      "name": "Acc_copy (бухгалтерія, копія)",
+      "type": "file",
+      "path": "P:\\o.pudov\\Acc_copy",
+      "configSrc": "P:\\o.pudov\\1С8313\\src\\acc",
+      "compatibilityMode": "Version8_2_13",
+      "user": "",
+      "password": "",
+      "aliases": [
+        "acc",
+        "acc_copy",
+        "бух",
+        "бухгалтерія",
+        "бухгалтерия"
+      ],
+      "editingAllowedCheck": "warn"
+    },
+    {
+      "id": "ut",
+      "name": "UT_copy (торгівля, копія)",
+      "type": "file",
+      "path": "P:\\o.pudov\\UT_copy",
+      "configSrc": "P:\\o.pudov\\1С8313\\src\\ut",
+      "compatibilityMode": "Version8_2_16",
+      "user": "",
+      "password": "",
+      "aliases": [
+        "ut",
+        "ut_copy",
+        "ут",
+        "торгівля",
+        "торговля"
+      ],
+      "editingAllowedCheck": "warn"
+    }
+  ],
+  "default": "acc",
+  "webPath": "tools\\apache24",
+  "xsdPath": ".v8-xsd",
+  "formatVersion": "2.7",
+  "compatibilityMode": "Version8_2_13"
+}

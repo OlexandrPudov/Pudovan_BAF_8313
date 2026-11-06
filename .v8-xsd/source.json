@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/yellow-hammer/namespace-forest",
+  "versions": {
+    "2.12": { "ref": "main", "commit": "0023896332406bdc163f746daaf91756d26a54bd", "fetched": "2026-10-16T15:58:04Z" }
+  }
+}
