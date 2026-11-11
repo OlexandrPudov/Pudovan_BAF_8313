@@ -4,6 +4,7 @@
 import argparse
 import base64
 import copy
+import html
 import json
 import os
 import re
@@ -65,8 +66,30 @@ def unq(s):
     return s[1:-1].replace('""', '"') if isinstance(s, str) and s.startswith('"') else s
 
 
+LANGS = ('ru', 'uk', 'en')   # порядок мов у підписах, як у формах Acc_copy
+
+
+def ml(text):
+    """Текст специфікації -> список (мова, текст). Рядок — лише ru; словник {"ru":..,"uk":..,"en":..} — усі мови."""
+    if not text:
+        return []
+    if isinstance(text, dict):
+        extra = [k for k in text if k not in LANGS]
+        if extra:
+            fail('невідомі мови %s у тексті %s (є %s)' % (extra, text, ', '.join(LANGS)))
+        return [(k, text[k]) for k in LANGS if text.get(k)]
+    return [('ru', text)]
+
+
 def caption(text):
-    return ['1', '1', ['"ru"', q(text)]] if text else ['1', '0']
+    items = ml(text)
+    return ['1', str(len(items))] + [[q(k), q(v)] for k, v in items] if items else ['1', '0']
+
+
+def synonym_xml(text, ind):
+    """Вміст <Synonym> для XML-вигрузки: по одному v8:item на мову."""
+    return ''.join('%s<v8:item>\n%s\t<v8:lang>%s</v8:lang>\n%s\t<v8:content>%s</v8:content>\n%s</v8:item>\n'
+                   % (ind, ind, k, ind, html.escape(v, quote=False), ind) for k, v in ml(text))
 
 
 # ============================================================ метадані (XML вигрузки)
@@ -409,11 +432,7 @@ FORM_XML = '''<?xml version="1.0" encoding="UTF-8"?>
 		<Properties>
 			<Name>{name}</Name>
 			<Synonym>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>{syn}</v8:content>
-				</v8:item>
-			</Synonym>
+{syn}			</Synonym>
 			<Comment/>
 			<FormType>Ordinary</FormType>
 			<IncludeHelpInContents>false</IncludeHelpInContents>
@@ -435,7 +454,7 @@ def register_form(meta, form_name, title):
     msgs = []
     if not os.path.exists(fx):
         open(fx, 'w', encoding='utf-8-sig', newline='\r\n').write(
-            FORM_XML.format(ver=meta.version, uuid=uuid.uuid4(), name=form_name, syn=title or form_name))
+            FORM_XML.format(ver=meta.version, uuid=uuid.uuid4(), name=form_name, syn=synonym_xml(title or form_name, '\t\t\t\t')))
         msgs.append('створено ' + fx)
     txt = open(meta.path, encoding='utf-8-sig').read()
     nl = '\r\n' if '\r\n' in txt else '\n'
