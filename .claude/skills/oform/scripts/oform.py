@@ -69,7 +69,7 @@ def caption(text):
     return ['1', '1', ['"ru"', q(text)]] if text else ['1', '0']
 
 
-# ============================================================ metadata (XML вигрузки)
+# ============================================================ метадані (XML вигрузки)
 class ObjectMeta:
     """Корінь обробки (ExternalDataProcessor / DataProcessor) з XML-вигрузки."""
 
@@ -170,7 +170,7 @@ def default_config_src(start):
         d = nd
 
 
-# ============================================================ compile
+# ============================================================ команда compile — генерація форми
 def load_proto(name):
     return brace.parse(open(os.path.join(PROTO_DIR, name + '.brace'), encoding='utf-8-sig').read())
 
@@ -453,7 +453,7 @@ def register_form(meta, form_name, title):
     return os.path.join(base, 'Forms', form_name, 'Ext', 'Form.bin'), msgs
 
 
-# ============================================================ info
+# ============================================================ команда info — склад форми
 def element_nodes(n, out):
     if isinstance(n, list):
         if (len(n) >= 5 and isinstance(n[0], str) and GUID_RE.match(n[0]) and isinstance(n[1], str) and n[1].isdigit()
@@ -571,7 +571,7 @@ def brace_walk(n):
             yield from brace_walk(x)
 
 
-# ============================================================ CLI
+# ============================================================ командний рядок
 def ci_args(parser):
     argv = list(sys.argv[1:])
     names = {s.lower(): s for a in parser._actions for s in a.option_strings}

@@ -1,7 +1,7 @@
-"""1C v8 container (format 8.2/8.3: 0x7fffffff, page 0x200) — read and write.
+"""Контейнер 1С v8 (формат 8.2/8.3: 0x7fffffff, сторінка 0x200) — читання й запис.
 
-Used for an ordinary form's Form.bin: a container with two plain (not deflated) entries,
-`form` (layout, brace text, UTF-8 BOM) and `module` (BSL, UTF-8 BOM)."""
+Використовується для Form.bin звичайної форми: контейнер із двома нестисненими записами,
+`form` (макет, скобочний текст, UTF-8 з BOM) і `module` (BSL, UTF-8 з BOM)."""
 import datetime
 import struct
 
@@ -26,7 +26,7 @@ def _read_doc(buf, addr):
 
 
 def unpack(buf):
-    """-> list of (name, header20, data)"""
+    """-> список (ім'я, заголовок20, дані)"""
     if struct.unpack('<I', buf[:4])[0] != END:
         raise ValueError('not a 1C container')
     toc = _read_doc(buf, 16)
@@ -47,7 +47,7 @@ def _block(data, page=0):
 
 
 def pack(files):
-    """files: list of (name, header20 or None, data) -> bytes. Entries are stored plain."""
+    """files: список (ім'я, заголовок20 або None, дані) -> bytes. Записи зберігаються без стиснення."""
     out = bytearray(struct.pack('<IIII', END, 0x200, 0, 0))
     pos = 16 + 31 + max(12 * len(files), 0x200)
     ts = int((datetime.datetime.now() - datetime.datetime(1, 1, 1)).total_seconds() * 10000)
@@ -65,7 +65,7 @@ def pack(files):
 
 
 def read_form_bin(path):
-    """-> (form_text, module_text) without BOM"""
+    """-> (текст_макета, текст_модуля) без BOM"""
     files = {n: d for n, h, d in unpack(open(path, 'rb').read())}
     if 'form' not in files:
         raise ValueError('%s: no "form" entry — not an ordinary form' % path)
@@ -78,6 +78,6 @@ def write_form_bin(path, form_text, module_text):
         return b'\xef\xbb\xbf' + t.encode('utf-8')
     data = pack([('form', None, enc(form_text)), ('module', None, enc(module_text))])
     open(path, 'wb').write(data)
-    f2, m2 = read_form_bin(path)   # verify
+    f2, m2 = read_form_bin(path)   # перевірка: записане читається назад
     assert f2 == form_text.replace('\r\n', '\n').replace('\n', '\r\n')
     return len(data)

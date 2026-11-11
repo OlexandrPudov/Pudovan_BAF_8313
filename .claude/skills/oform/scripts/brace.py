@@ -1,5 +1,5 @@
-"""1C brace-format ("скобочный формат") parser / serializer for ordinary-form layouts.
-Nodes: list = brace group; str = raw atom (strings keep their quotes, "" escapes untouched)."""
+"""Розбір і запис скобочного формату 1С («скобочный формат») для макетів звичайних форм.
+Вузли: list — група в дужках; str — атом як є (рядки зберігають лапки, подвоєні "" не розкриваються)."""
 
 
 def parse(text):
@@ -27,7 +27,7 @@ def parse(text):
             pos = k + 1
             return s
         j = pos
-        if text[pos] == '#':   # #base64:... may span lines
+        if text[pos] == '#':   # #base64:... може займати кілька рядків
             while pos < n and text[pos] not in ',}{':
                 pos += 1
             return text[j:pos]
@@ -91,7 +91,7 @@ def dump(node):
 
 
 def show(node, depth=0, maxdepth=99, out=None):
-    """Indented debug view with child indexes."""
+    """Налагоджувальний вигляд дерева з відступами та індексами дочірніх вузлів."""
     if out is None:
         out = []
     pad = '  ' * depth
