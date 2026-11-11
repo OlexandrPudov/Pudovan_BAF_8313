@@ -89,15 +89,16 @@ python platform83.py scan ..\..\src\acc\CommonModules\МійМодуль   # у�
 - **Керовані форми** (`Forms/<Ім'я>/Ext/Form.xml`). Для них працюють навички
   `form-add/compile/decompile/edit/info/validate/remove`.
 - **Звичайні форми** (`Forms/<Ім'я>/Ext/Form.bin`, двійковий формат). Навички `form-*` з ними
-  **не працюють**. Модуль звичайної форми змінювати лише текстом модуля (якщо у вигрузці
-  він лежить окремим `.bsl`). Розмітку правити тільки в Конфігураторі.
+  **не працюють** — для них навичка **`oform`**: `info` (склад форми), `unpack`/`pack` (модуль
+  і макет текстом), `compile` (нова звичайна форма обробки з JSON-опису з реальною розміткою).
+  Складну розмітку існуючих форм (панелі зі сторінками, рамки, перемикачі) правити в Конфігураторі.
 - Як визначити вид форми: у `Forms/<Ім'я>.xml` властивість `<FormType>` —
   `Managed` або `Ordinary`.
 - Режим запуску бази: `DefaultRunMode` у `Configuration.xml` (`OrdinaryApplication` /
   `ManagedApplication`). Для звичайного застосунку зовнішню обробку з керованою формою
   відкриє лише товстий клієнт, і то тільки якщо в конфігурації увімкнено
-  «Использовать управляемые формы в обычном приложении». Інакше роби обробку без форми
-  (тільки модуль об'єкта) або попроси користувача намалювати звичайну форму.
+  «Использовать управляемые формы в обычном приложении». Інакше роби обробці звичайну форму
+  навичкою `oform compile`.
 - Клієнтські директиви `&НаКлиенте`/`&НаСервере` діють **тільки** в модулях керованих форм і
   загальних модулях з відповідними прапорцями. Модуль звичайної форми виконується в товстому
   клієнті, і директив там немає.
@@ -118,7 +119,7 @@ python platform83.py scan ..\..\src\acc\CommonModules\МійМодуль   # у�
 
 | Стан | Навички |
 |---|---|
-| ✅ працюють | `cf-info`, `meta-info`, `form-info` (керовані), `skd-*`, `mxl-*`, `role-info`, `subsystem-info`, `inspect`, `1c-config-index`, `1c-query-validate`, `1c-bsl-validate`, `1c-platform-api-83`, `1c-compat-8213`, `db-list`, `db-query` (COM 8.3.13 x86), `db-dump-xml`/`db-load-xml`/`db-dump-cf`/`db-load-cf`/`db-dump-dt`/`db-load-dt`/`db-update` (через `1cv8 DESIGNER`, без `ibcmd`) |
+| ✅ працюють | `oform` (звичайні форми: `info`, `unpack`/`pack`, `compile`), `cf-info`, `meta-info`, `form-info` (керовані), `skd-*`, `mxl-*`, `role-info`, `subsystem-info`, `inspect`, `1c-config-index`, `1c-query-validate`, `1c-bsl-validate`, `1c-platform-api-83`, `1c-compat-8213`, `db-list`, `db-query` (COM 8.3.13 x86), `db-dump-xml`/`db-load-xml`/`db-dump-cf`/`db-load-cf`/`db-dump-dt`/`db-load-dt`/`db-update` (через `1cv8 DESIGNER`, без `ibcmd`) |
 | ⚠️ з перевіркою на копії | `meta-compile/edit/remove`, `cf-edit`, `form-*` (лише керовані), `role-*`, `subsystem-*`, `template-*`, `epf-*`/`erf-*` (збірка платформою 8.3.13, формат — з `.v8-project.json`) |
 | ❌ недоступні | `cfe-*`, `db-cfe-admin`, `1c-mcp-toolkit` (EPF зібраний на 8.3.19, а 8.3.13 файл новішої версії не відкриє), міст `1c-bridge`/`codex-test-bridge` (розширення + HTTP-сервіс), `cf-init` з типовими параметрами для нової конфігурації 8.3. У frontmatter стоїть `disable-model-invocation: true` |
 | ✅ `.py` замість `.ps1` | Групова політика `AllSigned` не дає запускати непідписані `.ps1`, тому всі навички й `tools\` викликають `.py`. 06.11.2026 перенесено й решту: `1c-client-test` (перевірено на UT_copy), `1c-localization`, `epf-help-template`, `1c-project-init`, `kd2-rules`/`kd31-rules` (потребують запущеного MCP-проксі — тут його немає) |
