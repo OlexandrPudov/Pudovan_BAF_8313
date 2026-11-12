@@ -225,7 +225,7 @@ def cell_blob(field_props):
 
 def compile_form(spec, meta, types, module_text):
     P = {k: load_proto(k) for k in ['label', 'input-ref', 'input-str', 'input-str-btn', 'input-date', 'check',
-                                    'table', 'cmdbar', 'column-data', 'column-check', 'form-skeleton']}
+                                    'table', 'cmdbar', 'column-data', 'column-check', 'html', 'form-skeleton']}
     W, H = int(spec.get('width', 600)), int(spec.get('height', 400))
     elements, bindings = [], []
 
@@ -374,8 +374,13 @@ def compile_form(spec, meta, types, module_text):
                 body[32] = str(chars)
                 cols.append(col)
             props[2][1][23] = [str(len(cols))] + cols
+        elif kind == 'html':
+            # Поле HTML-документа без прив'язки до даних: текст задається в модулі (УстановитьТекст).
+            add(P['html'], el, rect, slots)
+            if el.get('events'):
+                fail('%s: події поля HTML-документа поки не підтримуються генератором' % name)
         else:
-            fail('%s: невідомий тип «%s» (є label, input, check, cmdbar, table)' % (name, kind))
+            fail('%s: невідомий тип «%s» (є label, input, check, cmdbar, table, html)' % (name, kind))
 
     # ---- прив’язки і списки залежних меж
     form_groups = {k: [] for k in range(4)}
@@ -461,6 +466,10 @@ def register_form(meta, form_name, title):
     if '<Form>%s</Form>' % form_name not in txt:
         if '<ChildObjects/>' in txt:
             txt = txt.replace('<ChildObjects/>', '<ChildObjects>%s\t\t\t<Form>%s</Form>%s\t\t</ChildObjects>' % (nl, form_name, nl), 1)
+        elif '<Form>' in txt:
+            # нова форма — одразу після останньої наявної, перед макетами (порядок вигрузки: Form, потім Template)
+            i = txt.rindex('</Form>') + len('</Form>')
+            txt = txt[:i] + '%s\t\t\t<Form>%s</Form>' % (nl, form_name) + txt[i:]
         else:
             i = txt.rindex('</ChildObjects>')
             txt = txt[:i] + '\t<Form>%s</Form>%s\t\t' % (form_name, nl) + txt[i:].lstrip('\t')
