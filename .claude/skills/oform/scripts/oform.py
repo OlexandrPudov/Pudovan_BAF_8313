@@ -322,9 +322,21 @@ def compile_form(spec, meta, types, module_text):
                     items += [bg, ['8', q('Разделитель' + ('' if sep == 1 else str(sep))), '0', '1', ['1', '0'], '0', pg, str(i),
                                    '1e2', '2', '1', '1', '0', '1', '0', '0']]
                 else:
-                    acts.append(['6', bg, '1', EV, handler(0, b['action'])[2], '0'])
+                    act = ['6', bg, '1', EV, handler(0, b['action'])[2], '0']
+                    pic = b.get('picture')
+                    if pic is not None:
+                        # картинка кнопки — як пише Конфігуратор: загальна картинка конфігурації за UUID
+                        # ({0,<uuid>}) або системна за номером ({-11})
+                        ref = [str(pic)] if isinstance(pic, int) else ['0', pic]
+                        act[5] = '1'
+                        act.append(['4', '1', ref, '""', '-1', '-1', '1', '0', '""'])
+                    acts.append(act)
+                    # режим відображення: 1 — лише текст, 3 — надпис і картинка (як у Конфігураторі)
+                    mode = {'text': '1', 'textPicture': '3'}.get(b.get('mode', 'textPicture' if pic is not None else 'text'))
+                    if mode is None:
+                        fail('%s: невідомий mode «%s» кнопки %s (є text, textPicture)' % (name, b.get('mode'), b['name']))
                     items += [bg, ['8', q(b['name']), '0', '1', caption(b.get('text', b['name'])), '1', pg, str(i),
-                                   '1e2', '0', '1', '1', '0', '1', '0', '0']]
+                                   '1e2', '0', mode, '1', '0', '1', '0', '0']]
             n = len(el.get('buttons', []))
             props[7] = (['5', pg, str(n), '1', str(n)] + acts +
                         ['1', ['5', 'b78f2e80-ec68-11d4-9dcf-0050bae2bc79', '4', '0', str(n)] + items + [['-1', '0', ['0']]]])
