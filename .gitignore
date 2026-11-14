@@ -65,3 +65,6 @@ tmp/hbk-html/
 tools/platform-api-83/hbk/
 tools/platform-api-83/tmp/
 *.orig
+
+# зібрана обробка MCP-агента
+tools/mcp-1c/epf/build/

@@ -1,0 +1,17 @@
+﻿{
+  "object": "src/MCP_Агент.xml",
+  "title": { "ru": "MCP агент", "uk": "MCP агент", "en": "MCP agent" },
+  "width": 640,
+  "height": 150,
+  "events": { "ПриОткрытии": "ПриОткрытии", "ПередЗакрытием": "ПередЗакрытием" },
+  "elements": [
+    { "type": "cmdbar", "name": "КоманднаяПанель", "rect": [8, 6, 624, 25], "anchor": "right",
+      "buttons": [
+        { "name": "Старт", "text": { "ru": "Старт", "uk": "Старт", "en": "Start" }, "action": "КнопкаСтарт" },
+        { "name": "Стоп", "text": { "ru": "Стоп", "uk": "Стоп", "en": "Stop" }, "action": "КнопкаСтоп" } ] },
+    { "type": "label", "name": "НадписьКаталог", "text": { "ru": "Папка обмена:", "uk": "Папка обміну:", "en": "Exchange folder:" }, "rect": [8, 44, 110, 19] },
+    { "type": "input", "name": "КаталогОбмена", "rect": [124, 44, 508, 19], "anchor": "right", "choiceButton": true,
+      "events": { "НачалоВыбора": "КаталогОбменаНачалоВыбора" } },
+    { "type": "label", "name": "СтатусНадпись", "text": "", "rect": [8, 76, 624, 38], "anchor": "right" }
+  ]
+}
