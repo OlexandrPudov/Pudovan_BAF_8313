@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 # meta-edit v1.72 — Edit existing 1C metadata object XML
 # Source: https://github.com/Nikolay-Shirokov/cc-1c-skills
+# Local (2026-11-10): многоязычные строки — build_mltext_xml принимает словарь
+# {ru, uk}; modify-property для свойств LocalStringType заменяет узел целиком;
+# замена узла идёт через replace_node_in_place (не склеивает соседей).
 
 import argparse
+import copy
 import json
 import os
 import re
@@ -956,16 +960,22 @@ def build_fill_value_xml(indent, type_str):
 
 
 def build_mltext_xml(indent, tag, text):
+    # Строка → один язык (ru); словарь { "ru": ..., "uk": ... } → по элементу на язык.
     if not text:
         return f"{indent}<{tag}/>"
-    lines = [
-        f"{indent}<{tag}>",
-        f"{indent}\t<v8:item>",
-        f"{indent}\t\t<v8:lang>ru</v8:lang>",
-        f"{indent}\t\t<v8:content>{esc_xml_text(text)}</v8:content>",
-        f"{indent}\t</v8:item>",
-        f"{indent}</{tag}>",
-    ]
+    if isinstance(text, dict):
+        pairs = [(str(k), str(v)) for k, v in text.items()]
+    else:
+        pairs = [("ru", str(text))]
+    lines = [f"{indent}<{tag}>"]
+    for lang, content in pairs:
+        lines += [
+            f"{indent}\t<v8:item>",
+            f"{indent}\t\t<v8:lang>{lang}</v8:lang>",
+            f"{indent}\t\t<v8:content>{esc_xml_text(content)}</v8:content>",
+            f"{indent}\t</v8:item>",
+        ]
+    lines.append(f"{indent}</{tag}>")
     return "\r\n".join(lines)
 
 
@@ -1066,6 +1076,18 @@ def remove_node_with_whitespace(node):
         if node.tail:
             parent.text = node.tail
     parent.remove(node)
+
+
+def replace_node_in_place(container, new_node, existing):
+    """Заменить элемент на месте, сохранив whitespace его позиции.
+
+    insert-after + remove_node_with_whitespace склеивает соседей: тот переносит
+    хвост удалённого узла на предыдущий, и новый элемент прилипает к нему.
+    """
+    idx = list(container).index(existing)
+    new_node.tail = existing.tail
+    container.insert(idx, new_node)
+    container.remove(existing)
 
 
 def find_element_by_name(container, elem_local_name, name_value):
@@ -2745,6 +2767,17 @@ def modify_properties(props_def):
             else:
                 die(f"Property '{prop_name}': could not create element")
 
+        # Многоязычная строка (синоним, представления, пояснение…): простой текст в таком теге платформа
+        # не загружает. Узел заменяется целиком — и пустой, и уже заполненный.
+        if prop_name in local_string_object_props:
+            ml_nodes = import_fragment(build_mltext_xml(get_child_indent(properties_el), prop_name, prop_value))
+            if ml_nodes:
+                replace_node_in_place(properties_el, ml_nodes[0], prop_el)
+                shown = "; ".join(f"{k}: {v}" for k, v in prop_value.items()) if isinstance(prop_value, dict) else str(prop_value)
+                info(f"Modified property: {prop_name} = {shown}")
+                modify_count += 1
+            continue
+
         # Handle boolean values
         value_str = str(prop_value)
         if isinstance(prop_value, bool):
@@ -2757,10 +2790,7 @@ def modify_properties(props_def):
             new_type_xml = build_value_type_xml(type_indent, value_str)
             new_type_nodes = import_fragment(new_type_xml)
             if new_type_nodes:
-                type_idx = list(properties_el).index(prop_el)
-                new_type_nodes[0].tail = prop_el.tail
-                properties_el.insert(type_idx + 1, new_type_nodes[0])
-                remove_node_with_whitespace(prop_el)
+                replace_node_in_place(properties_el, new_type_nodes[0], prop_el)
                 info(f"Modified property: Type = {value_str}")
                 modify_count += 1
             continue
@@ -2925,11 +2955,7 @@ def modify_child_elements(modify_def, child_type):
                             new_syn_xml = build_mltext_xml(syn_indent, "Synonym", new_synonym)
                             new_syn_nodes = import_fragment(new_syn_xml)
                             if new_syn_nodes:
-                                # Insert new synonym after old, then remove old
-                                syn_idx = list(props_el).index(syn_el)
-                                new_syn_nodes[0].tail = syn_el.tail
-                                props_el.insert(syn_idx + 1, new_syn_nodes[0])
-                                remove_node_with_whitespace(syn_el)
+                                replace_node_in_place(props_el, new_syn_nodes[0], syn_el)
 
                     info(f"Renamed {xml_tag}: {old_name} -> {new_name}")
                     modify_count += 1
@@ -2947,10 +2973,7 @@ def modify_child_elements(modify_def, child_type):
                 new_type_nodes = import_fragment(new_type_xml)
 
                 if type_el is not None and new_type_nodes:
-                    type_idx = list(props_el).index(type_el)
-                    new_type_nodes[0].tail = type_el.tail
-                    props_el.insert(type_idx + 1, new_type_nodes[0])
-                    remove_node_with_whitespace(type_el)
+                    replace_node_in_place(props_el, new_type_nodes[0], type_el)
                 elif new_type_nodes:
                     # No existing Type -- insert after Comment
                     comment_el = None
@@ -2974,10 +2997,7 @@ def modify_child_elements(modify_def, child_type):
                     new_fill_xml = build_fill_value_xml(fill_indent, new_type_str)
                     new_fill_nodes = import_fragment(new_fill_xml)
                     if new_fill_nodes:
-                        fill_idx = list(props_el).index(fill_val_el)
-                        new_fill_nodes[0].tail = fill_val_el.tail
-                        props_el.insert(fill_idx + 1, new_fill_nodes[0])
-                        remove_node_with_whitespace(fill_val_el)
+                        replace_node_in_place(props_el, new_fill_nodes[0], fill_val_el)
 
                 info(f"Changed type of {xml_tag} '{elem_name}': {new_type_str}")
                 modify_count += 1
@@ -2989,13 +3009,10 @@ def modify_child_elements(modify_def, child_type):
                         syn_el = gc
                         break
                 syn_indent = get_child_indent(props_el)
-                new_syn_xml = build_mltext_xml(syn_indent, "Synonym", str(change_value))
+                new_syn_xml = build_mltext_xml(syn_indent, "Synonym", change_value)
                 new_syn_nodes = import_fragment(new_syn_xml)
                 if syn_el is not None and new_syn_nodes:
-                    syn_idx = list(props_el).index(syn_el)
-                    new_syn_nodes[0].tail = syn_el.tail
-                    props_el.insert(syn_idx + 1, new_syn_nodes[0])
-                    remove_node_with_whitespace(syn_el)
+                    replace_node_in_place(props_el, new_syn_nodes[0], syn_el)
                 info(f"Changed synonym of {xml_tag} '{elem_name}': {change_value}")
                 modify_count += 1
 
@@ -3008,7 +3025,7 @@ def modify_child_elements(modify_def, child_type):
                     info(f"Set {xml_tag} '{elem_name}'.EditFormat")
                     modify_count += 1
             elif change_prop == "ToolTip":
-                if set_attr_property_element(props_el, "ToolTip", build_mltext_xml(get_child_indent(props_el), "ToolTip", str(change_value))):
+                if set_attr_property_element(props_el, "ToolTip", build_mltext_xml(get_child_indent(props_el), "ToolTip", change_value)):
                     info(f"Set {xml_tag} '{elem_name}'.ToolTip")
                     modify_count += 1
             elif change_prop == "ChoiceForm":
@@ -3144,6 +3161,14 @@ complex_property_map = {
 
 # Известные свойства объекта (union по корпусу acc+erp 8.3.24) — allowlist для modify-property.
 # Известное отсутствующее свойство create-if-missing создаётся; неизвестное (опечатка) → ошибка.
+
+# Свойства объекта типа LocalStringType (XSD MDClasses) — modify-property пишет их многоязычной строкой.
+local_string_object_props = {
+    'Synonym', 'ToolTip', 'Explanation', 'ObjectPresentation', 'ExtendedObjectPresentation', 'ListPresentation',
+    'ExtendedListPresentation', 'RecordPresentation', 'ExtendedRecordPresentation', 'ExtendedPresentation',
+    'Format', 'EditFormat',
+}
+
 known_object_props = {
     'ActionPeriod', 'ActionPeriodUse', 'Addressing', 'AutoOrderByCode', 'Autonumbering', 'AuxiliaryChoiceForm',
     'AuxiliaryFolderChoiceForm', 'AuxiliaryFolderForm', 'AuxiliaryForm', 'AuxiliaryListForm', 'AuxiliaryObjectForm',
@@ -3223,10 +3248,7 @@ def set_attr_property_element(props_el, prop_name, fragment_xml):
             existing = ch
             break
     if existing is not None:
-        idx = list(props_el).index(existing)
-        new_nodes[0].tail = existing.tail
-        props_el.insert(idx + 1, new_nodes[0])
-        remove_node_with_whitespace(existing)
+        replace_node_in_place(props_el, new_nodes[0], existing)
     else:
         insert_property_in_order(props_el, new_nodes[0], attr_prop_order, prop_name)
     return True
@@ -4003,12 +4025,130 @@ def add_predefined_items(items):
     add_count += len(item_list)
 
 
+# Local (2026-11-14): import-attribute — порт з .ps1 джерела (Section 9.6).
+# Перенос готового реквизита з uuid із попередньої вигрузки того самого об'єкта.
+# Усі відмови — до запису; повторний імпорт ідентичного реквізита нічого не пише;
+# провал автоперевірки повертає файл цілі побайтно.
+import_original_bytes = None
+import_rolled_back = False
+
+
+def _document_uuids(root):
+    result = set()
+    for el in root.iter():
+        u = el.get("uuid")
+        if u:
+            result.add(u.strip().lower())
+        if isinstance(el.tag, str) and localname(el) in ("TypeId", "ValueId"):
+            result.add((el.text or "").strip().lower())
+    return result
+
+
+def import_native_attributes(source_path, value_list):
+    global import_original_bytes, add_count
+    names = [n.strip() for n in (value_list or "").split(";;") if n.strip()]
+    if not names:
+        die("[ERROR] import-attribute: укажите имя реквизита в -Value (несколько — через ;;). Ничего не изменено.")
+    if not source_path or not os.path.isfile(source_path):
+        die(f"[ERROR] import-attribute: файл-источник не найден: {source_path}. Ничего не изменено.")
+    src_full = os.path.abspath(source_path)
+    if os.path.normcase(src_full) == os.path.normcase(resolved_path):
+        die(f"[ERROR] import-attribute: источник и цель — один и тот же файл ({resolved_path}). "
+            "В -SourceFile нужен XML объекта из прошлой выгрузки. Ничего не изменено.")
+    try:
+        src_tree = etree.parse(src_full, etree.XMLParser(remove_blank_text=False))
+    except Exception as ex:
+        die(f"[ERROR] import-attribute: источник не разбирается как XML ({src_full}): {ex}. Ничего не изменено.")
+    src_root = src_tree.getroot()
+    src_obj = None
+    if localname(src_root) == "MetaDataObject":
+        for ch in src_root:
+            if isinstance(ch.tag, str):
+                src_obj = ch
+                break
+    if src_obj is None:
+        die(f"[ERROR] import-attribute: источник — не выгрузка объекта метаданных (нет MetaDataObject): {src_full}. Ничего не изменено.")
+    src_props = src_co = None
+    src_name = ""
+    for ch in src_obj:
+        if not isinstance(ch.tag, str):
+            continue
+        if localname(ch) == "Properties":
+            src_props = ch
+        if localname(ch) == "ChildObjects":
+            src_co = ch
+    if src_props is not None:
+        for ch in src_props:
+            if isinstance(ch.tag, str) and localname(ch) == "Name":
+                src_name = (ch.text or "").strip()
+                break
+    if (localname(src_obj) != obj_type or (etree.QName(src_obj.tag).namespace or "") != md_ns or src_name != obj_name):
+        die(f"[ERROR] import-attribute: источник — {localname(src_obj)}.{src_name}, цель — {obj_type}.{obj_name}. "
+            "Реквизит переносится только между версиями одного и того же объекта. Ничего не изменено.")
+    if obj_type in valid_child_types and "attributes" not in valid_child_types[obj_type]:
+        die(f"[ERROR] import-attribute: у {obj_type} нет реквизитов. Ничего не изменено.")
+    src_version = src_root.get("version") or ""
+    if src_version and src_version != format_version:
+        warn(f"import-attribute: формат источника {src_version}, цели {format_version} — свойства реквизита "
+             "копируются как есть, совместимость с форматом цели проверит meta-validate")
+    src_ns = {p: u for p, u in (src_root.nsmap or {}).items() if p}
+    tgt_ns = {p: u for p, u in (xml_root.nsmap or {}).items() if p}
+
+    target_uuids = _document_uuids(xml_root)
+    existing_names = get_all_child_names()
+    import_original_bytes = open(resolved_path, "rb").read()
+    identical = 0
+    for name in names:
+        src_attr = find_element_by_name(src_co, "Attribute", name) if src_co is not None else None
+        if src_attr is None:
+            die(f"[ERROR] import-attribute: в источнике нет реквизита '{name}' ({src_full}). Ничего не изменено.")
+        uuid = src_attr.get("uuid") or ""
+        if (not re.match(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', uuid)
+                or uuid == "00000000-0000-0000-0000-000000000000"):
+            die(f"[ERROR] import-attribute: у реквизита '{name}' в источнике некорректный uuid '{uuid}'. Ничего не изменено.")
+        existing = find_element_by_name(child_objects_el, "Attribute", name) if child_objects_el is not None else None
+        src_xml = etree.tostring(src_attr, encoding="unicode", with_tail=False)
+        if existing is not None:
+            ex_xml = etree.tostring(existing, encoding="unicode", with_tail=False)
+            if ex_xml.replace("\r\n", "\n") == src_xml.replace("\r\n", "\n"):
+                info(f"Attribute '{name}' is already identical in the target — skipped")
+                identical += 1
+                continue
+            die(f"[ERROR] import-attribute: в цели уже есть реквизит '{name}' (uuid {existing.get('uuid')}), "
+                f"и он отличается от реквизита источника (uuid {uuid}). Существующий реквизит не перезаписывается — "
+                "сравните их вручную. Ничего не изменено.")
+        if name in existing_names:
+            die(f"[ERROR] import-attribute: имя '{name}' в цели уже занято элементом <{existing_names[name]}>. Ничего не изменено.")
+        if uuid.lower() in target_uuids:
+            die(f"[ERROR] import-attribute: uuid {uuid} реквизита '{name}' в цели уже занят другим элементом ({resolved_path}). Ничего не изменено.")
+        for p, u in src_ns.items():
+            if re.search(r'(?<![\w.:-])' + re.escape(p) + r':\w', src_xml) and tgt_ns.get(p) != u:
+                die(f"[ERROR] import-attribute: реквизит '{name}' использует префикс '{p}:' ({u}), а корень цели объявляет его "
+                    f"{('как ' + tgt_ns[p]) if tgt_ns.get(p) else 'не объявляет'}. Ничего не изменено.")
+        ensure_child_objects_open()
+        indent = get_child_indent(child_objects_el)
+        node = copy.deepcopy(src_attr)
+        node.tail = None
+        ref_node = find_insertion_point("Attribute", {})
+        insert_before_element(child_objects_el, node, ref_node, indent)
+        target_uuids.add(uuid.lower())
+        existing_names[name] = "Attribute"
+        info(f"Imported attribute: {name} (uuid {uuid})")
+        add_count += 1
+    if add_count == 0:
+        print()
+        print("=== meta-edit summary ===")
+        print(f"  Object:   {obj_type}.{obj_name}")
+        print(f"  Imported: 0, already identical: {identical} — the target file is not written")
+        sys.exit(0)
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     global xml_tree, xml_root, obj_element, obj_type, md_ns
     global properties_el, child_objects_el, obj_name, resolved_path
-    global add_count, remove_count, modify_count, warn_count
+    global add_count, remove_count, modify_count, warn_count, import_rolled_back
+    validate_exit = 0
 
     valid_operations = [
         "add-attribute", "add-ts", "add-dimension", "add-resource",
@@ -4025,6 +4165,7 @@ def main():
         "modify-property",
         "set-owners", "set-registerRecords", "set-basedOn", "set-inputByString",
         "set-dataLockFields", "set-registeredDocuments",
+        "import-attribute",
     ]
 
     parser = argparse.ArgumentParser(description="Edit existing 1C metadata object XML", allow_abbrev=False)
@@ -4032,8 +4173,13 @@ def main():
     parser.add_argument("-ObjectPath", "-Path", required=True, help="Path to object XML or directory")
     parser.add_argument("-Operation", default=None, choices=valid_operations, help="Inline operation")
     parser.add_argument("-Value", default=None, help="Inline value")
+    parser.add_argument("-SourceFile", default=None, help="import-attribute only: XML of the same object from the previous dump")
     parser.add_argument("-NoValidate", action="store_true", help="Skip auto-validation")
     args = ci_parse_args(parser)
+    if args.SourceFile and args.Operation != "import-attribute":
+        die("[ERROR] -SourceFile is only valid with -Operation import-attribute. Nothing changed.")
+    if args.Operation == "import-attribute" and not args.SourceFile:
+        die("[ERROR] -Operation import-attribute requires -SourceFile <XML of the same object from the previous dump>. Nothing changed.")
 
     # --- Mode validation ---
     if args.DefinitionFile and args.Operation:
@@ -4129,7 +4275,10 @@ def main():
     info(f"Object: {obj_type}.{obj_name}")
 
     # --- Inline mode conversion ---
-    if args.Operation:
+    if args.Operation == "import-attribute":
+        import_native_attributes(args.SourceFile, args.Value)
+        definition = {}
+    elif args.Operation:
         definition = convert_inline_to_definition(args.Operation, args.Value or "")
 
     if definition is None:
@@ -4183,7 +4332,13 @@ def main():
             python_exe = sys.executable
             # Буфер stdout сбросить до запуска: иначе вывод дочернего процесса обгоняет наш.
             sys.stdout.flush()
-            subprocess.run([python_exe, validate_script, "-ObjectPath", resolved_path])
+            vres = subprocess.run([python_exe, validate_script, "-ObjectPath", resolved_path])
+            if vres.returncode != 0 and import_original_bytes is not None:
+                with open(resolved_path, "wb") as fh:
+                    fh.write(import_original_bytes)
+                import_rolled_back = True
+                validate_exit = vres.returncode
+                print(f"[ERROR] {validate_skill} завершился с кодом {vres.returncode}: import-attribute отменён, файл цели восстановлен побайтно.", file=sys.stderr)
         else:
             print()
             print(f"[SKIP] {validate_skill} not found at: {validate_script}")
@@ -4195,6 +4350,8 @@ def main():
     print(f"  Added:    {add_count}")
     print(f"  Removed:  {remove_count}")
     print(f"  Modified: {modify_count}")
+    if import_rolled_back:
+        print("  Rolled back: yes — the target was restored to its original bytes")
     if warn_count > 0:
         print(f"  Warnings: {warn_count}")
 
@@ -4202,7 +4359,7 @@ def main():
     if total_changes == 0:
         print("  No changes applied.")
 
-    sys.exit(0)
+    sys.exit(validate_exit if import_original_bytes is not None and validate_exit else 0)
 
 
 if __name__ == "__main__":

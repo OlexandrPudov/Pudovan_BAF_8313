@@ -8,8 +8,15 @@
 
 Вход:
   --docs   <версия>=<каталог скрапа ИТС>   можно указать несколько раз
-  --lib    <каталог, куда v8unpack развернул 1Cv8.cf>
+  --lib    <каталог с реализацией библиотеки>   можно указать несколько раз
   --out    <файл .jsonl>
+
+Реализация принимается в двух видах и распознается сама:
+  1) каталог, куда v8unpack развернул 1Cv8.cf  (CommonModule/<Имя>/CommonModule.obj.bsl);
+  2) XML-выгрузка исходников (формат Hierarchical): каталог src/cf из репозитория
+     1c-syntax/ssl_3_x, либо его корень, либо сама выгрузка
+     (CommonModules/<Имя>/Ext/Module.bsl).
+Второй вид не требует ни платформы, ни v8unpack: достаточно скачать нужный тег.
 
 Скрап и дистрибутив библиотеки лицензионные и в репозиторий не кладутся. На выходе - только
 факты: имена, сигнатуры, типы, контексты выполнения, принадлежность подсистеме и версиям.
@@ -23,6 +30,7 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 IDENT = r'[A-Za-z_А-яЁё][A-Za-z0-9_А-яЁё]*'
 
@@ -70,6 +78,29 @@ KIND_RU = {
     'SettingsStorage': 'ХранилищеНастроек', 'CalculationRegister': 'РегистрРасчета',
     'AccountingRegister': 'РегистрБухгалтерии',
 }
+
+# Каталоги XML-выгрузки (формат Hierarchical) названы во множественном числе, а v8unpack -
+# в единственном. Ключи приводятся к тем же именам, что и в распакованном .cf, чтобы оба
+# источника давали одинаковые идентификаторы контейнеров.
+XML_KIND = {
+    'Catalogs': 'Catalog', 'Documents': 'Document', 'DataProcessors': 'DataProcessor',
+    'Reports': 'Report', 'InformationRegisters': 'InformationRegister',
+    'AccumulationRegisters': 'AccumulationRegister', 'BusinessProcesses': 'BusinessProcess',
+    'ChartsOfCharacteristicTypes': 'ChartOfCharacteristicType', 'Tasks': 'Task',
+    'ExchangePlans': 'ExchangePlan', 'Constants': 'Constant',
+    'DocumentJournals': 'DocumentJournal', 'WebServices': 'WebService',
+    'HTTPServices': 'HTTPService', 'FilterCriteria': 'FilterCriterion',
+    'SettingsStorages': 'SettingsStorage', 'CalculationRegisters': 'CalculationRegister',
+    'AccountingRegisters': 'AccountingRegister',
+}
+
+# ReturnValuesReuse в XML-выгрузке - перечисление, в v8unpack - цифра.
+XML_REUSE = {'DuringRequest': 'НаВремяВызова', 'DuringSession': 'НаВремяСеанса'}
+# Флаги контекстов в том же порядке, в каком они попадают в справочник.
+AV_FLAGS = (('Server', 'Сервер'), ('ServerCall', 'Вызов сервера'),
+            ('ClientManagedApplication', 'Тонкий клиент'),
+            ('ClientOrdinaryApplication', 'Толстый клиент'),
+            ('ExternalConnection', 'Внешнее соединение'))
 
 # Префиксы из примеров вызова, которые общими модулями не являются.
 NOT_A_MODULE_RE = re.compile(r'(Объект|Ссылка|Менеджер|Форма|Набор|Запись)$')
@@ -134,13 +165,34 @@ def read_module_text(path):
 def parse_impl(root):
     """Контейнеры кода библиотеки: общие модули плюс модули объектов и менеджеров.
 
-    Формы не берутся: их методы программным интерфейсом библиотеки не являются.
+    Принимает либо каталог распакованного .cf (CommonModule/), либо XML-выгрузку
+    (CommonModules/). Формы не берутся: их методы программным интерфейсом библиотеки не являются.
     """
+    if os.path.isdir(os.path.join(root, 'CommonModule')):
+        return parse_impl_unpacked(root)
+    xml_root = find_xml_root(root)
+    if xml_root:
+        return parse_impl_xml(xml_root)
+    raise SystemExit('в каталоге %s нет ни CommonModule (распакованный .cf), ни CommonModules '
+                     '(XML-выгрузка) - это не реализация библиотеки' % root)
+
+
+def find_xml_root(root):
+    """Каталог XML-выгрузки, в котором лежат CommonModules и каталоги метаданных.
+
+    Принимает и корень репозитория ssl_3_x, и src, и src/cf, и саму выгрузку.
+    """
+    for cand in (root, os.path.join(root, 'src', 'cf'), os.path.join(root, 'src'),
+                 os.path.join(root, 'cf')):
+        if os.path.isdir(os.path.join(cand, 'CommonModules')):
+            return cand
+    return None
+
+
+def parse_impl_unpacked(root):
+    """Реализация из каталога, куда v8unpack развернул 1Cv8.cf."""
     containers = {}
     base = os.path.join(root, 'CommonModule')
-    if not os.path.isdir(base):
-        raise SystemExit('в каталоге %s нет папки CommonModule - это не распакованный .cf' % root)
-
     for name in sorted(os.listdir(base)):
         d = os.path.join(base, name)
         jp = os.path.join(d, 'CommonModule.json')
@@ -155,13 +207,7 @@ def parse_impl(root):
                 reuse = REUSE.get(tail[6])
         except (KeyError, IndexError, TypeError):
             pass
-        av = []
-        for flag, label in (('Server', 'Сервер'), ('ServerCall', 'Вызов сервера'),
-                            ('ClientManagedApplication', 'Тонкий клиент'),
-                            ('ClientOrdinaryApplication', 'Толстый клиент'),
-                            ('ExternalConnection', 'Внешнее соединение')):
-            if flags.get(flag):
-                av.append(label)
+        av = [label for flag, label in AV_FLAGS if flags.get(flag)]
         containers[name] = {'kind': 'ОбщийМодуль', 'availability': av, 'reuse': reuse,
                             'privileged': bool(flags.get('Privileged')),
                             'methods': exported_methods(read_module_text(
@@ -179,6 +225,62 @@ def parse_impl(root):
             for suffix, label in ((kind + '.obj.bsl', 'модуль объекта'),
                                   (kind + '.mgr.bsl', 'модуль менеджера')):
                 ms = exported_methods(read_module_text(os.path.join(od, suffix)))
+                if not ms:
+                    continue
+                containers['%s.%s (%s)' % (ru, obj, label)] = {
+                    'kind': ru, 'availability': [], 'reuse': None, 'privileged': False,
+                    'methods': ms}
+    return containers
+
+
+def xml_properties(path):
+    """Свойства общего модуля из XML-выгрузки: флаги контекстов и повторное использование."""
+    try:
+        tree = ET.parse(path)
+    except (ET.ParseError, OSError):
+        return {}
+    for el in tree.iter():
+        if el.tag.rsplit('}', 1)[-1] != 'Properties':
+            continue
+        props = {}
+        for ch in el:
+            tag = ch.tag.rsplit('}', 1)[-1]
+            props[tag] = (ch.text or '').strip()
+        return props
+    return {}
+
+
+def parse_impl_xml(root):
+    """Реализация из XML-выгрузки (формат Hierarchical): src/cf из репозитория ssl_3_x.
+
+    Платформа и v8unpack не нужны: модули - обычные .bsl, свойства - обычный XML.
+    """
+    containers = {}
+    base = os.path.join(root, 'CommonModules')
+    for name in sorted(os.listdir(base)):
+        d = os.path.join(base, name)
+        if not os.path.isdir(d):
+            continue
+        props = xml_properties(os.path.join(base, name + '.xml'))
+        av = [label for flag, label in AV_FLAGS if props.get(flag) == 'true']
+        containers[name] = {'kind': 'ОбщийМодуль', 'availability': av,
+                            'reuse': XML_REUSE.get(props.get('ReturnValuesReuse')),
+                            'privileged': props.get('Privileged') == 'true',
+                            'methods': exported_methods(read_module_text(
+                                os.path.join(d, 'Ext', 'Module.bsl')))}
+
+    for folder, kind in sorted(XML_KIND.items()):
+        kd = os.path.join(root, folder)
+        if not os.path.isdir(kd):
+            continue
+        ru = KIND_RU.get(kind, kind)
+        for obj in sorted(os.listdir(kd)):
+            od = os.path.join(kd, obj)
+            if not os.path.isdir(od):
+                continue
+            for fname, label in (('ObjectModule.bsl', 'модуль объекта'),
+                                 ('ManagerModule.bsl', 'модуль менеджера')):
+                ms = exported_methods(read_module_text(os.path.join(od, 'Ext', fname)))
                 if not ms:
                     continue
                 containers['%s.%s (%s)' % (ru, obj, label)] = {
@@ -435,8 +537,9 @@ def main():
     ap.add_argument('--docs', action='append', required=True, metavar='ВЕРСИЯ=КАТАЛОГ',
                     help='скрап документации ИТС; можно указать несколько раз')
     ap.add_argument('--lib', action='append', required=True, metavar='[ВЕРСИЯ=]КАТАЛОГ',
-                    help='каталог, куда v8unpack развернул 1Cv8.cf. С префиксом версии '
-                         'привязывается к своей документации; без префикса берется для всех')
+                    help='каталог распакованного 1Cv8.cf либо XML-выгрузка (src/cf из '
+                         '1c-syntax/ssl_3_x; можно передать корень репозитория). С префиксом '
+                         'версии привязывается к своей документации; без префикса берется для всех')
     ap.add_argument('--out', required=True, metavar='ФАЙЛ.jsonl')
     ap.add_argument('--map', metavar='ФАЙЛ.md',
                     help='заодно переписать карту подсистем')
