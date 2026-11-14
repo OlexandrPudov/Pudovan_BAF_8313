@@ -1,0 +1,26 @@
+﻿{
+  "title": { "ru": "MCP агент", "uk": "MCP агент", "en": "MCP agent" },
+  "events": { "OnOpen": "ПриОткрытии", "BeforeClose": "ПередЗакрытием" },
+  "elements": [
+    { "autoCmdBar": "ФормаКоманднаяПанель", "children": [
+      { "button": "Старт", "command": "Старт", "defaultButton": true },
+      { "button": "Стоп", "command": "Стоп" }
+    ]},
+    { "input": "КаталогОбмена", "path": "КаталогОбмена",
+      "title": { "ru": "Папка обмена", "uk": "Папка обміну", "en": "Exchange folder" },
+      "choiceButton": true, "events": { "StartChoice": "КаталогОбменаНачалоВыбора" } },
+    { "labelField": "Статус", "path": "Статус", "titleLocation": "none" }
+  ],
+  "attributes": [
+    { "name": "Объект", "type": "ExternalDataProcessorObject.MCP_АгентУФ", "main": true },
+    { "name": "КаталогОбмена", "type": "string" },
+    { "name": "Статус", "type": "string" },
+    { "name": "Работает", "type": "boolean" }
+  ],
+  "commands": [
+    { "name": "Старт", "action": "СтартКоманда",
+      "title": { "ru": "Старт", "uk": "Старт", "en": "Start" } },
+    { "name": "Стоп", "action": "СтопКоманда",
+      "title": { "ru": "Стоп", "uk": "Стоп", "en": "Stop" } }
+  ]
+}

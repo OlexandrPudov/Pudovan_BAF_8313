@@ -68,3 +68,4 @@ tools/platform-api-83/tmp/
 
 # зібрана обробка MCP-агента
 tools/mcp-1c/epf/build/
+tools/mcp-1c/epf-uf/build/
