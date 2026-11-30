@@ -632,9 +632,28 @@ def main():
     p.add_argument('-Spec', required=True); p.add_argument('-ObjectXml'); p.add_argument('-ConfigSrc')
     p.add_argument('-Module'); p.add_argument('-FormName', default='Форма'); p.add_argument('-OutFile')
     p.add_argument('-Register', action='store_true')
+    p = sp.add_parser('button-pictures'); p.add_argument('-FormPath', required=True); p.add_argument('-ConfigSrc', default=os.path.join('src', 'acc'))
+    p = sp.add_parser('pictures-index'); p.add_argument('-ConfigSrc', required=True)
+    p.add_argument('-OutFile', default=os.path.join('.cache', 'picture-index.json'))
+    p = sp.add_parser('pictures'); p.add_argument('-Find', required=True); p.add_argument('-ConfigSrc', default=os.path.join('src', 'acc'))
+    p.add_argument('-Index', default=os.path.join('.cache', 'picture-index.json'))
+    p = sp.add_parser('set-picture'); p.add_argument('-FormPath', required=True)
+    p.add_argument('-Button', required=True); p.add_argument('-Picture', required=True)
+    p.add_argument('-Mode', default='textPicture', choices=['text', 'textPicture']); p.add_argument('-ConfigSrc', default=os.path.join('src', 'acc'))
+    p.add_argument('-Index', default=os.path.join('.cache', 'picture-index.json'))
     a = ci_args(ap)
 
-    if a.cmd == 'info':
+    if a.cmd in ('button-pictures', 'pictures-index', 'pictures', 'set-picture'):
+        import pictures
+        if a.cmd == 'button-pictures':
+            pictures.cmd_button_pictures(a.FormPath, a.ConfigSrc)
+        elif a.cmd == 'pictures-index':
+            pictures.cmd_index(a.ConfigSrc, a.OutFile)
+        elif a.cmd == 'pictures':
+            pictures.cmd_find(a.Index, a.Find, a.ConfigSrc)
+        else:
+            pictures.cmd_set(a.FormPath, a.Button, a.Picture, a.Mode, a.Index, a.ConfigSrc)
+    elif a.cmd == 'info':
         info(a.FormPath, a.ObjectXml)
     elif a.cmd == 'unpack':
         form, module = v8container.read_form_bin(a.FormPath)
