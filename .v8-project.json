@@ -38,6 +38,25 @@
         "торговля"
       ],
       "editingAllowedCheck": "warn"
+    },
+    {
+      "id": "ut2",
+      "name": "UT_testsecond",
+      "type": "server",
+      "server": "co-netapp2",
+      "ref": "v82_ut_testsecond",
+      "configSrc": "P:\\o.pudov\\1С8313\\src\\ut2",
+      "compatibilityMode": "Version8_2_16",
+      "auth": "windows",
+      "user": "",
+      "password": "",
+      "aliases": [
+        "ut2",
+        "ут2",
+        "ut_testsecond",
+        "testsecond"
+      ],
+      "editingAllowedCheck": "warn"
     }
   ],
   "default": "acc",
