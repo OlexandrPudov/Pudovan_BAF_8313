@@ -743,15 +743,23 @@ def invoke_ui_action(entry, window_handle, operation, desired_state=''):
     if operation == 'Invoke':
         pattern = try_get_pattern(element, INVOKE_PATTERN_ID)
         if pattern is not None:
-            pattern.Invoke()
-            return
+            # Толстый клиент 1С 8.3.13 объявляет InvokePattern, но Invoke() возвращает E_NOTIMPL (0x80004001):
+            # при отказе паттерна переходим на клик по кликабельной точке (как и при отсутствии паттерна).
+            try:
+                pattern.Invoke()
+                return
+            except Exception:
+                pass
     if operation == 'Select':
         pattern = try_get_pattern(element, SELECTION_ITEM_PATTERN_ID)
         if pattern is not None:
-            pattern.Select()
-            time.sleep(0.3)
-            if pattern.CurrentIsSelected:
-                return
+            try:
+                pattern.Select()
+                time.sleep(0.3)
+                if pattern.CurrentIsSelected:
+                    return
+            except Exception:
+                pass
     try:
         point, got = element.GetClickablePoint()
         if not got:
