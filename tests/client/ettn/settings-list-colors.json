@@ -1,0 +1,7 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"wait","milliseconds":2000},
+ {"type":"clickElement","automationName":"o.pudov@vitmark.com Почта","timeoutSeconds":15,"name":"select-other-row"},
+ {"type":"wait","milliseconds":800},
+ {"type":"screenshot","file":"list.png"}
+]}

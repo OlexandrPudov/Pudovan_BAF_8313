@@ -1,0 +1,15 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"wait","milliseconds":2000},
+ {"type":"screenshot","file":"list.png"},
+ {"type":"clickElement","automationName":"o.pudov@vitmark.com Почта","timeoutSeconds":15,"name":"select-row"},
+ {"type":"clickElement","automationName":"Изменить","timeoutSeconds":10,"name":"btn-edit"},
+ {"type":"wait","milliseconds":3500},
+ {"type":"dumpUi","file":"card-ui.json"},
+ {"type":"clickElement","automationName":"Ввести или заменить токен","timeoutSeconds":10,"name":"btn-token"},
+ {"type":"wait","milliseconds":2500},
+ {"type":"dumpUi","file":"token-ui.json"},
+ {"type":"sendKeys","keys":"{ESC}"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"dumpUi","file":"after-esc-ui.json"}
+]}
