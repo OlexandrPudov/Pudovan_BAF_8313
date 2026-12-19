@@ -1,0 +1,10 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00008890 Номер","timeoutSeconds":10,"name":"select-unposted-ml"},
+ {"type":"assertElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"button-present"},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"click-ettn"},
+ {"type":"assertWindow","title":"Предприятие","containsElement":"Проведите маршрутный лист","timeoutSeconds":30,"name":"refusal-dialog"},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"final.png"}
+]}
+
