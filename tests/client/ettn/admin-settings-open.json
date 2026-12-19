@@ -1,0 +1,9 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"Логистика","timeoutSeconds":10,"name":"section"},
+ {"type":"wait","milliseconds":2000},
+ {"type":"clickElement","automationName":"Сервис: Настройка сервисов е-ТТН","timeoutSeconds":10,"name":"open-settings"},
+ {"type":"wait","milliseconds":3500},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"settings.png"}
+]}
