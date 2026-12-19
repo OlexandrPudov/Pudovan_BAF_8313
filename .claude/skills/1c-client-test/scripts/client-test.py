@@ -1024,6 +1024,7 @@ def main():
     parser.add_argument('-ScenarioPath', default='')
     parser.add_argument('-OutputDir', default='')
     parser.add_argument('-KeepClient', action='store_true')
+    parser.add_argument('-WindowsAuth', action='store_true')
     parser.add_argument('-DisableStartupDialogs', action='store_true')
     parser.add_argument('-IncludeEventLog', action='store_true')
     parser.add_argument('-IncludeTechLog', action='store_true')
@@ -1076,6 +1077,9 @@ def main():
                 arguments.append('/F"' + os.path.abspath(args.InfoBasePath) + '"')
             else:
                 arguments.append('/S"' + args.InfoBaseServer + '\\' + args.InfoBaseRef + '"')
+            # ПОА 2026: вхід Windows-автентифікацією (тестова база co-netapp2\v82_ut_testsecond)
+            if args.WindowsAuth:
+                arguments.append('/WA+')
             if args.UserName:
                 arguments.append('/N"' + args.UserName + '"')
             if args.Password:

@@ -1,0 +1,12 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00009895 Номер","timeoutSeconds":15,"name":"select-row"},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":6000},
+ {"type":"clickElement","automationName":"Аннулировать","timeoutSeconds":10,"name":"click-annul"},
+ {"type":"wait","milliseconds":2500},
+ {"type":"dumpUi"},
+ {"type":"sendKeys","keys":"{ESC}"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"screenshot","file":"final.png"}
+]}

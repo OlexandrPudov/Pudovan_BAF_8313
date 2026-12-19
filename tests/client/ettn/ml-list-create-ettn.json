@@ -1,0 +1,10 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00008938 Номер","timeoutSeconds":10,"name":"select-row"},
+ {"type":"screenshot","file":"list.png"},
+ {"type":"assertElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"button-present"},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"click-ettn"},
+ {"type":"wait","milliseconds":15000},
+ {"type":"screenshot","file":"after.png"},
+ {"type":"dumpUi"}
+]}
