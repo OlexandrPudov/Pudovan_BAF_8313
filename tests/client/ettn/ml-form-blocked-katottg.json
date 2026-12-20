@@ -1,0 +1,13 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00008940 Номер","timeoutSeconds":10,"name":"select-row"},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":4000},
+ {"type":"screenshot","file":"form.png"},
+ {"type":"clickElement","automationName":"Создать на основании","timeoutSeconds":10,"name":"open-menu"},
+ {"type":"sendKeys","keys":"{DOWN}"},
+ {"type":"wait","milliseconds":1000},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"click-ettn"},{"type":"wait","milliseconds":15000},{"type":"screenshot","file":"after.png"},{"type":"dumpUi"}
+]}
+
+
