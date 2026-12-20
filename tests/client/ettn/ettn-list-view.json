@@ -1,0 +1,6 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"wait","milliseconds":2000},
+ {"type":"screenshot","file":"ettn-list.png"},
+ {"type":"dumpUi"}
+]}
