@@ -1,0 +1,7 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"Логистика","timeoutSeconds":10,"name":"section"},
+ {"type":"wait","milliseconds":2500},
+ {"type":"screenshot","file":"logistics.png"},
+ {"type":"dumpUi"}
+]}

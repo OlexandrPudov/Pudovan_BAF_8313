@@ -1,0 +1,7 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00008890 Номер","timeoutSeconds":10,"name":"select-ml"},
+ {"type":"assertNoElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"button-absent"},
+ {"type":"screenshot","file":"final.png"},
+ {"type":"dumpUi"}
+]}
