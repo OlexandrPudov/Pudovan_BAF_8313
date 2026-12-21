@@ -1,0 +1,22 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00009926 Номер","timeoutSeconds":15,"name":"select-row"},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":6000},
+ {"type":"clickElement","automationName":"Транспорт","timeoutSeconds":10,"name":"tab-transport"},
+ {"type":"wait","milliseconds":1200},
+ {"type":"clickRelative","x":0.389,"y":0.587},
+ {"type":"sendKeys","keys":"9"},
+ {"type":"wait","milliseconds":800},
+ {"type":"screenshot","file":"brutto-readonly.png"},
+ {"type":"sendKeys","keys":"{TAB}"},
+ {"type":"wait","milliseconds":500},
+ {"type":"sendKeys","keys":"7480,5"},
+ {"type":"wait","milliseconds":800},
+ {"type":"sendKeys","keys":"{TAB}"},
+ {"type":"wait","milliseconds":1200},
+ {"type":"clickElement","automationName":"Записать","timeoutSeconds":10,"name":"save"},
+ {"type":"wait","milliseconds":6000},
+ {"type":"screenshot","file":"after-save.png"},
+ {"type":"dumpUi"}
+]}

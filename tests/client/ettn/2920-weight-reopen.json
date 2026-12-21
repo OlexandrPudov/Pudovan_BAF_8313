@@ -1,0 +1,9 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00009926 Номер","timeoutSeconds":15,"name":"select-row"},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":6000},
+ {"type":"clickElement","automationName":"Транспорт","timeoutSeconds":10,"name":"tab-transport"},
+ {"type":"wait","milliseconds":1200},
+ {"type":"screenshot","file":"reopened.png"}
+]}
