@@ -1,0 +1,8 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"clickElement","automationName":"BI.00008941 Номер","timeoutSeconds":10,"name":"select-row"},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"click-ettn"},
+ {"type":"wait","milliseconds":20000},
+ {"type":"screenshot","file":"after.png"},
+ {"type":"dumpUi"}
+]}
