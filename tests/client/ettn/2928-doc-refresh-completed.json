@@ -1,0 +1,6 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"wait","milliseconds":6500},
+ {"type":"screenshot","file":"completed-doc.png"},
+ {"type":"dumpUi"}
+]}

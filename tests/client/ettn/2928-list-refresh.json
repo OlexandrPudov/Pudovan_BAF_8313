@@ -1,0 +1,16 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":5},
+ {"type":"wait","milliseconds":2500},
+ {"type":"screenshot","file":"list-before.png"},
+ {"type":"assertElement","automationName":"Обновить статусы","timeoutSeconds":10,"name":"button-present"},
+ {"type":"clickElement","automationName":"Обновить статусы","timeoutSeconds":10,"name":"click-refresh-selected"},
+ {"type":"wait","milliseconds":9000},
+ {"type":"screenshot","file":"list-after-selected.png"},
+ {"type":"dumpUi"},
+ {"type":"clickElement","automationName":"Убрать все","timeoutSeconds":10,"name":"unselect-all"},
+ {"type":"wait","milliseconds":800},
+ {"type":"clickElement","automationName":"Обновить статусы","timeoutSeconds":10,"name":"click-refresh-all"},
+ {"type":"wait","milliseconds":15000},
+ {"type":"screenshot","file":"list-after-all.png"},
+ {"type":"dumpUi"}
+]}
