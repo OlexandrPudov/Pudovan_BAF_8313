@@ -1,0 +1,7 @@
+﻿{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":4000},
+ {"type":"screenshot","file":"settings.png"},
+ {"type":"assertElement","automationName":"Дата включения контроля полей маршрутного листа","timeoutSeconds":8,"name":"field-present"},
+ {"type":"dumpUi"}
+]}
