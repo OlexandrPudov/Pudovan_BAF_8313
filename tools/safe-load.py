@@ -55,11 +55,14 @@ def object_name(rel):
 
 
 def norm(path):
-    text = path.read_bytes()
+    data = path.read_bytes()
     try:
-        return [s.strip() for s in text.decode("utf-8-sig").splitlines() if s.strip()]
+        text = data.decode("utf-8-sig")
+        if path.suffix == ".xml":  # платформа коментарі XML не зберігає
+            text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+        return [s.strip() for s in text.splitlines() if s.strip()]
     except UnicodeDecodeError:
-        return [text.hex()]
+        return [data.hex()]
 
 
 def designer(server, args, log):
