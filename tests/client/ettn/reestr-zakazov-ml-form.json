@@ -1,0 +1,9 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":4000},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":9000},
+ {"type":"assertNoWindow","title":"^1С:Предприятие$","containsElement":"Обнаружены ошибки|Переменная не определена|не обнаружен"},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"mlform.png"}
+]}
