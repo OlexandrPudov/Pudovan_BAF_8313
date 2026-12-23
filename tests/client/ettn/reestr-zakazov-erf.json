@@ -1,6 +1,6 @@
 {"actions":[
  {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":3},
- {"type":"clickElement","automationName":"Реестр заказов (стоимость перевозки)","timeoutSeconds":10},
+ {"type":"clickElement","automationName":"Реестр заказов","timeoutSeconds":10},
  {"type":"assertNoWindow","title":"^1С:Предприятие$","containsElement":"ошибк|не определена|не найден"},
  {"type":"invoke","automationName":"Установить период...","timeoutSeconds":10},
  {"type":"wait","milliseconds":1500},
@@ -22,10 +22,5 @@
  {"type":"dumpUi"},
  {"type":"wait","milliseconds":1000},
  {"type":"assertElement","automationName":"11112,93 Стоимость перевозки с НДС","timeoutSeconds":3},
- {"type":"assertElement","automationName":"5690,68 Стоимость перевозки с НДС","timeoutSeconds":3},
- {"type":"clickElement","automationName":"Справка","timeoutSeconds":5},
- {"type":"wait","milliseconds":4000},
- {"type":"screenshot","file":"help.png"},
- {"type":"dumpUi"},
- {"type":"wait","milliseconds":1000}
+ {"type":"assertElement","automationName":"5690,68 Стоимость перевозки с НДС","timeoutSeconds":3}
 ]}

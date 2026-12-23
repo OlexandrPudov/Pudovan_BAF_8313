@@ -1,6 +1,6 @@
 {"actions":[
  {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":3},
- {"type":"clickElement","automationName":"Реестр заказов (стоимость перевозки)","timeoutSeconds":10},
+ {"type":"clickElement","automationName":"Реестр заказов","timeoutSeconds":10},
  {"type":"invoke","automationName":"Установить период...","timeoutSeconds":10},
  {"type":"wait","milliseconds":1500},
  {"type":"sendKeys","keys":"02112026{TAB}"},
