@@ -1,0 +1,8 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"clickElement","automationName":"Проверка данных для е-ТТН","timeoutSeconds":10,"name":"tab"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickElement","automationName":"Сформировать","timeoutSeconds":10,"name":"run"},
+ {"type":"wait","milliseconds":10000},
+ {"type":"screenshot","file":"report.png"}
+]}
