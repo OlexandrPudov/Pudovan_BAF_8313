@@ -1,0 +1,11 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickElement","automationName":"Сформировать","timeoutSeconds":10,"name":"run"},
+ {"type":"wait","milliseconds":9000},
+ {"type":"screenshot","file":"report.png"},
+ {"type":"clickElement","automationName":"Логистика","timeoutSeconds":10,"name":"section"},
+ {"type":"wait","milliseconds":5000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"section.png"}
+]}
