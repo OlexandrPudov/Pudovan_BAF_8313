@@ -390,19 +390,26 @@ def get_process(pid):
         raise ClientTestError('Cannot find a process with the process identifier %d.' % pid)
 
 def find_main_window_handle(pid):
-    """.NET Process.MainWindowHandle: first visible unowned top-level window of the process."""
+    """First visible unowned top-level window of the process that has a title.
+
+    Tooltips and menus of 1C are unowned windows without a title; they are used
+    only when the process has no titled window (as .NET Process.MainWindowHandle does).
+    """
     found = [0]
+    untitled = [0]
 
     def callback(hwnd, _):
         p = wintypes.DWORD()
         user32.GetWindowThreadProcessId(hwnd, ctypes.byref(p))
         if p.value == pid and not user32.GetWindow(hwnd, 4) and user32.IsWindowVisible(hwnd):
-            found[0] = hwnd_int(hwnd)
-            return False
+            if get_window_text(hwnd):
+                found[0] = hwnd_int(hwnd)
+                return False
+            untitled[0] = untitled[0] or hwnd_int(hwnd)
         return True
 
     user32.EnumWindows(EnumWindowsProc(callback), 0)
-    return found[0]
+    return found[0] or untitled[0]
 
 
 # ── UI Automation (System.Windows.Automation) ───────────────────────────────
@@ -1018,6 +1025,7 @@ def main():
     parser.add_argument('-UserName', default='')
     parser.add_argument('-Password', default='')
     parser.add_argument('-URL', default='')
+    parser.add_argument('-Execute', default='', help='EPF/ERF to open at startup')
     parser.add_argument('-Client', choices=['Thick', 'Thin'], default='Thick')
     parser.add_argument('-WaitReadySeconds', type=wait_ready_seconds, default=300)
     parser.add_argument('-AttachProcessId', type=int, default=0)
@@ -1086,6 +1094,8 @@ def main():
                 arguments.append('/P"' + args.Password + '"')
             if args.URL:
                 arguments.append('/URL"' + args.URL + '"')
+            if args.Execute:
+                arguments.append('/Execute"' + args.Execute + '"')
             if args.DisableStartupDialogs:
                 arguments.append('/DisableStartupDialogs')
             popen = subprocess.Popen('"' + exe + '" ' + ' '.join(arguments),
@@ -1281,8 +1291,16 @@ def main():
                     native_activate(window['Handle'])
                     native_click(int(round(x)), int(round(y)))
                 elif type_ == 'sendKeys':
-                    main_window = get_main_window_info(pid)
-                    native_activate(main_window['Handle'] if main_window else 0)
+                    keys_title = ps_str(get_optional_property(action, 'windowTitle', ''))
+                    if keys_title:
+                        # typing into a dialog: never fall back to the main window
+                        targets = find_matching_windows(pid, keys_title)
+                        if not targets:
+                            raise ClientTestError("sendKeys: window '%s' not found." % keys_title)
+                        native_activate(targets[0]['Handle'])
+                    else:
+                        main_window = get_main_window_info(pid)
+                        native_activate(main_window['Handle'] if main_window else 0)
                     send_keys_wait(ps_str(get_optional_property(action, 'keys', '')))
                 else:
                     raise ClientTestError("Unknown scenario action: '%s'." % type_raw)

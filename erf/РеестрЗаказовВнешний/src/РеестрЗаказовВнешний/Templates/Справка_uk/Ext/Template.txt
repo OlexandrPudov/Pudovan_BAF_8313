@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Довідка</title>
+<style type="text/css">
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #1a1a1a; margin: 10px 14px; }
+h1 { font-size: 20px; color: #1b4f8a; margin: 2px 0 12px 0; }
+p { margin: 6px 0; }
+ul, ol { margin: 6px 0 6px 22px; padding: 0; }
+li { margin: 3px 0; }
+a { color: #1b4f8a; }
+table.section { width: 100%; border-collapse: collapse; margin: 18px 0 8px 0; }
+table.section td { background: #ffefd5; border: none; padding: 5px 8px; font-weight: bold; font-size: 14px; }
+table.grid { width: 100%; border-collapse: collapse; margin: 6px 0; }
+table.grid td { border: 1px solid #b9c6d6; padding: 4px 6px; vertical-align: top; }
+</style></head>
+<body><h1>Реєстр замовлень (вартість перевезення)</h1><p>Список замовлень клієнтів із маршрутними листами (МЛ), вартістю перевезення та видом доставки.</p><h2>Як користуватися</h2><ul><li>Період відбирає замовлення за датою замовлення. Типово показано останні 7 днів, змінити можна кнопкою «Установить период...».</li><li>«Відбір замовлень» показує всі замовлення, лише включені до МЛ або лише не включені.</li><li>Зелений текст: замовлення має МЛ. Сірий фон: МЛ закрито.</li></ul><h2>Нові колонки</h2><table class="grid"><tr><th>Колонка</th><th>Звідки дані</th></tr><tr><td>Вартість перевезення з ПДВ</td><td>Регістр «Расходы по логистике»: планова сума, яку записав проведений МЛ. Регістр зберігає її за заявкою на транспорт, за замовленнями її розділено за рядками таблиці «Стоимость перевозки заявок» цього МЛ. Показано суму всіх рядків замовлення, разом з експедируванням і додатковими витратами.</td></tr><tr><td>Вид доставки</td><td>Поле «Вид доставки» маршрутного листа.</td></tr></table><p>Колонка вартості порожня, якщо замовлення не має МЛ, МЛ не проведено або в ньому не заповнено таблицю «Стоимость перевозки заявок».</p></body>
+</html>
