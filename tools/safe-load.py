@@ -167,6 +167,12 @@ def main():
         print("Нічого не завантажено. Перенести правки в src і повторити з -Merged.")
         return 3
     if a.mode == "check":
+        if not a.LiveDir:  # база збігається з src - це й є еталон для наступного завантаження
+            for item in checked:
+                if (src / item).exists() and norm(live / item) == norm(src / item):
+                    dst = base / item
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(live / item, dst)
         return 0
 
     lst = work / "files.txt"
