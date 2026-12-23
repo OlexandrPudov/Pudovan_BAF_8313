@@ -1,0 +1,8 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":8000},
+ {"type":"clickElement","automationName":"Провести","timeoutSeconds":10,"name":"post"},
+ {"type":"wait","milliseconds":20000},
+ {"type":"screenshot","file":"after-post.png"},
+ {"type":"dumpUi"}
+]}

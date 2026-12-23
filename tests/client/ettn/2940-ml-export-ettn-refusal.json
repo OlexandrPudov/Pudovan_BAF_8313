@@ -1,0 +1,10 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":8000},
+ {"type":"clickElement","automationName":"Создать на основании","timeoutSeconds":10,"name":"open-menu"},
+ {"type":"sendKeys","keys":"{DOWN}"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"click-ettn"},
+ {"type":"wait","milliseconds":12000},
+ {"type":"dumpUi"}
+]}
