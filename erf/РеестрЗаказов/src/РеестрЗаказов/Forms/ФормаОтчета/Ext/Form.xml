@@ -1,0 +1,877 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<CommandBarLocation>Top</CommandBarLocation>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<ReportFormType>Main</ReportFormType>
+	<AutoShowState>Auto</AutoShowState>
+	<ReportResultViewMode>Auto</ReportResultViewMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаОсновнойОтбор" id="136">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа основной отбор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа основной отбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОсновнойОтборРасширеннаяПодсказка" id="152"/>
+			<ChildItems>
+				<InputField name="Организация" id="137">
+					<DataPath>Отчет.Организация</DataPath>
+					<OpenButton>false</OpenButton>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="138"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="153"/>
+					<Events>
+						<Event name="OnChange">ОрганизацияПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ВариантОтбораПоМаршрутнымЛистам" id="134">
+					<DataPath>Отчет.ВариантОтбораПоМаршрутнымЛистам</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отбор заказов</v8:content>
+						</v8:item>
+					</Title>
+					<Width>32</Width>
+					<ChoiceButton>false</ChoiceButton>
+					<ClearButton>false</ClearButton>
+					<SpinButton>false</SpinButton>
+					<OpenButton>false</OpenButton>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Все заказы</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:decimal">0</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Заказы, не включенные в маршрутный лист</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:decimal">1</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Заказы, содержащиеся в маршрутных листах</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:decimal">2</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ChoiceListButton>false</ChoiceListButton>
+					<ContextMenu name="ВариантОтбораПоМаршрутнымЛистамКонтекстноеМеню" id="135"/>
+					<ExtendedTooltip name="ВариантОтбораПоМаршрутнымЛистамРасширеннаяПодсказка" id="154"/>
+					<Events>
+						<Event name="OnChange">ВариантОтбораПоМаршрутнымЛистамПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Заказы" id="1">
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Заказы</DataPath>
+			<RowPictureDataPath>Заказы.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<ContextMenu name="ЗаказыКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="ЗаказыКоманднаяПанель" id="3">
+				<ChildItems>
+					<Button name="ИзменитьФорму" id="151">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<OnlyInAllActions>false</OnlyInAllActions>
+						<CommandName>Form.StandardCommand.CustomizeForm</CommandName>
+						<ExtendedTooltip name="ИзменитьФормуРасширеннаяПодсказка" id="155"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ЗаказыРасширеннаяПодсказка" id="156"/>
+			<SearchStringAddition name="ЗаказыСтрокаПоиска" id="157">
+				<AdditionSource>
+					<Item>Заказы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЗаказыСтрокаПоискаКонтекстноеМеню" id="158"/>
+				<ExtendedTooltip name="ЗаказыСтрокаПоискаРасширеннаяПодсказка" id="159"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЗаказыСостояниеПросмотра" id="160">
+				<AdditionSource>
+					<Item>Заказы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЗаказыСостояниеПросмотраКонтекстноеМеню" id="161"/>
+				<ExtendedTooltip name="ЗаказыСостояниеПросмотраРасширеннаяПодсказка" id="162"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЗаказыУправлениеПоиском" id="163">
+				<AdditionSource>
+					<Item>Заказы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЗаказыУправлениеПоискомКонтекстноеМеню" id="164"/>
+				<ExtendedTooltip name="ЗаказыУправлениеПоискомРасширеннаяПодсказка" id="165"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ЗаказыСтандартнаяКартинка" id="132">
+					<DataPath>Заказы.DefaultPicture</DataPath>
+					<Visible>false</Visible>
+					<TitleLocation>None</TitleLocation>
+					<ContextMenu name="ЗаказыСтандартнаяКартинкаКонтекстноеМеню" id="133"/>
+					<ExtendedTooltip name="ЗаказыСтандартнаяКартинкаРасширеннаяПодсказка" id="166"/>
+				</LabelField>
+				<LabelField name="ЗаказыДата" id="4">
+					<DataPath>Заказы.Date</DataPath>
+					<ContextMenu name="ЗаказыДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ЗаказыДатаРасширеннаяПодсказка" id="167"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыПометкаУдаления" id="6">
+					<DataPath>Заказы.DeletionMark</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыПометкаУдаленияКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="ЗаказыПометкаУдаленияРасширеннаяПодсказка" id="168"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыНомер" id="8">
+					<DataPath>Заказы.Number</DataPath>
+					<ContextMenu name="ЗаказыНомерКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="ЗаказыНомерРасширеннаяПодсказка" id="169"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыПроведен" id="10">
+					<DataPath>Заказы.Posted</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыПроведенКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ЗаказыПроведенРасширеннаяПодсказка" id="170"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыДатаОтгрузки" id="42">
+					<DataPath>Заказы.ДатаОтгрузки</DataPath>
+					<ContextMenu name="ЗаказыДатаОтгрузкиКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="ЗаказыДатаОтгрузкиРасширеннаяПодсказка" id="171"/>
+				</LabelField>
+				<LabelField name="ЗаказыДатаОтгрузкиМЛ" id="145">
+					<DataPath>Заказы.ДатаОтгрузкиМЛ</DataPath>
+					<ContextMenu name="ЗаказыДатаОтгрузкиМЛКонтекстноеМеню" id="146"/>
+					<ExtendedTooltip name="ЗаказыДатаОтгрузкиМЛРасширеннаяПодсказка" id="172"/>
+				</LabelField>
+				<LabelField name="ЗаказыДеньОтгрузки" id="147">
+					<DataPath>Заказы.ДеньОтгрузки</DataPath>
+					<ContextMenu name="ЗаказыДеньОтгрузкиКонтекстноеМеню" id="148"/>
+					<ExtendedTooltip name="ЗаказыДеньОтгрузкиРасширеннаяПодсказка" id="173"/>
+				</LabelField>
+				<LabelField name="ЗаказыСсылка" id="12">
+					<DataPath>Заказы.Ref</DataPath>
+					<ContextMenu name="ЗаказыСсылкаКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ЗаказыСсылкаРасширеннаяПодсказка" id="174"/>
+				</LabelField>
+				<LabelField name="ЗаказыКонтрагент" id="64">
+					<DataPath>Заказы.Контрагент</DataPath>
+					<ContextMenu name="ЗаказыКонтрагентКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="ЗаказыКонтрагентРасширеннаяПодсказка" id="175"/>
+				</LabelField>
+				<LabelField name="ЗаказыСуммаДокумента" id="112">
+					<DataPath>Заказы.СуммаДокумента</DataPath>
+					<ContextMenu name="ЗаказыСуммаДокументаКонтекстноеМеню" id="113"/>
+					<ExtendedTooltip name="ЗаказыСуммаДокументаРасширеннаяПодсказка" id="176"/>
+				</LabelField>
+				<LabelField name="ЗаказыВалюта" id="28">
+					<DataPath>Заказы.Валюта</DataPath>
+					<ContextMenu name="ЗаказыВалютаКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ЗаказыВалютаРасширеннаяПодсказка" id="177"/>
+				</LabelField>
+				<LabelField name="ЗаказыВесБрутто" id="143">
+					<DataPath>Заказы.ВесБрутто</DataPath>
+					<ContextMenu name="ЗаказыВесБруттоКонтекстноеМеню" id="144"/>
+					<ExtendedTooltip name="ЗаказыВесБруттоРасширеннаяПодсказка" id="178"/>
+				</LabelField>
+				<LabelField name="ЗаказыМаршрутныйЛист" id="72">
+					<DataPath>Заказы.МаршрутныйЛист</DataPath>
+					<ContextMenu name="ЗаказыМаршрутныйЛистКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="ЗаказыМаршрутныйЛистРасширеннаяПодсказка" id="179"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыМаршрутныйЛистПроведен" id="139">
+					<DataPath>Заказы.МаршрутныйЛистПроведен</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыМаршрутныйЛистПроведенКонтекстноеМеню" id="140"/>
+					<ExtendedTooltip name="ЗаказыМаршрутныйЛистПроведенРасширеннаяПодсказка" id="180"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыМаршрутныйЛистСтатус" id="141">
+					<DataPath>Заказы.МаршрутныйЛистСтатус</DataPath>
+					<ContextMenu name="ЗаказыМаршрутныйЛистСтатусКонтекстноеМеню" id="142"/>
+					<ExtendedTooltip name="ЗаказыМаршрутныйЛистСтатусРасширеннаяПодсказка" id="181"/>
+				</LabelField>
+				<LabelField name="ЗаказыАвтор" id="14">
+					<DataPath>Заказы.Автор</DataPath>
+					<ContextMenu name="ЗаказыАвторКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ЗаказыАвторРасширеннаяПодсказка" id="182"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыАвторасчетНДС" id="16">
+					<DataPath>Заказы.АвторасчетНДС</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыАвторасчетНДСКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ЗаказыАвторасчетНДСРасширеннаяПодсказка" id="183"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыАдресДоставки" id="18">
+					<DataPath>Заказы.АдресДоставки</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыАдресДоставкиКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ЗаказыАдресДоставкиРасширеннаяПодсказка" id="184"/>
+				</LabelField>
+				<LabelField name="ЗаказыБанковскийСчет" id="20">
+					<DataPath>Заказы.БанковскийСчет</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыБанковскийСчетКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ЗаказыБанковскийСчетРасширеннаяПодсказка" id="185"/>
+				</LabelField>
+				<LabelField name="ЗаказыБанковскийСчетГрузоотправителя" id="22">
+					<DataPath>Заказы.БанковскийСчетГрузоотправителя</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыБанковскийСчетГрузоотправителяКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ЗаказыБанковскийСчетГрузоотправителяРасширеннаяПодсказка" id="186"/>
+				</LabelField>
+				<LabelField name="ЗаказыБанковскийСчетГрузополучателя" id="24">
+					<DataPath>Заказы.БанковскийСчетГрузополучателя</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыБанковскийСчетГрузополучателяКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ЗаказыБанковскийСчетГрузополучателяРасширеннаяПодсказка" id="187"/>
+				</LabelField>
+				<LabelField name="ЗаказыБанковскийСчетКонтрагента" id="26">
+					<DataPath>Заказы.БанковскийСчетКонтрагента</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыБанковскийСчетКонтрагентаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ЗаказыБанковскийСчетКонтрагентаРасширеннаяПодсказка" id="188"/>
+				</LabelField>
+				<LabelField name="ЗаказыВидСписанияБрака" id="30">
+					<DataPath>Заказы.ВидСписанияБрака</DataPath>
+					<ContextMenu name="ЗаказыВидСписанияБракаКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="ЗаказыВидСписанияБракаРасширеннаяПодсказка" id="189"/>
+				</LabelField>
+				<LabelField name="ЗаказыВидТранспорта" id="32">
+					<DataPath>Заказы.ВидТранспорта</DataPath>
+					<ContextMenu name="ЗаказыВидТранспортаКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ЗаказыВидТранспортаРасширеннаяПодсказка" id="190"/>
+				</LabelField>
+				<LabelField name="ЗаказыГрафикОплаты" id="34">
+					<DataPath>Заказы.ГрафикОплаты</DataPath>
+					<ContextMenu name="ЗаказыГрафикОплатыКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ЗаказыГрафикОплатыРасширеннаяПодсказка" id="191"/>
+				</LabelField>
+				<LabelField name="ЗаказыГрузоотправитель" id="36">
+					<DataPath>Заказы.Грузоотправитель</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыГрузоотправительКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ЗаказыГрузоотправительРасширеннаяПодсказка" id="192"/>
+				</LabelField>
+				<LabelField name="ЗаказыГрузополучатель" id="38">
+					<DataPath>Заказы.Грузополучатель</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыГрузополучательКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ЗаказыГрузополучательРасширеннаяПодсказка" id="193"/>
+				</LabelField>
+				<LabelField name="ЗаказыГруппаФинансовогоУчета" id="40">
+					<DataPath>Заказы.ГруппаФинансовогоУчета</DataPath>
+					<ContextMenu name="ЗаказыГруппаФинансовогоУчетаКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="ЗаказыГруппаФинансовогоУчетаРасширеннаяПодсказка" id="194"/>
+				</LabelField>
+				<LabelField name="ЗаказыДатаПоДаннымКлиента" id="44">
+					<DataPath>Заказы.ДатаПоДаннымКлиента</DataPath>
+					<ContextMenu name="ЗаказыДатаПоДаннымКлиентаКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ЗаказыДатаПоДаннымКлиентаРасширеннаяПодсказка" id="195"/>
+				</LabelField>
+				<LabelField name="ЗаказыДатаСогласования" id="46">
+					<DataPath>Заказы.ДатаСогласования</DataPath>
+					<ContextMenu name="ЗаказыДатаСогласованияКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ЗаказыДатаСогласованияРасширеннаяПодсказка" id="196"/>
+				</LabelField>
+				<LabelField name="ЗаказыДетализацияБрака" id="48">
+					<DataPath>Заказы.ДетализацияБрака</DataPath>
+					<ContextMenu name="ЗаказыДетализацияБракаКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="ЗаказыДетализацияБракаРасширеннаяПодсказка" id="197"/>
+				</LabelField>
+				<LabelField name="ЗаказыДоговор" id="50">
+					<DataPath>Заказы.Договор</DataPath>
+					<ContextMenu name="ЗаказыДоговорКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="ЗаказыДоговорРасширеннаяПодсказка" id="198"/>
+				</LabelField>
+				<LabelField name="ЗаказыДокументОснование" id="52">
+					<DataPath>Заказы.ДокументОснование</DataPath>
+					<ContextMenu name="ЗаказыДокументОснованиеКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="ЗаказыДокументОснованиеРасширеннаяПодсказка" id="199"/>
+				</LabelField>
+				<LabelField name="ЗаказыДополнительнаяИнформация" id="54">
+					<DataPath>Заказы.ДополнительнаяИнформация</DataPath>
+					<ContextMenu name="ЗаказыДополнительнаяИнформацияКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="ЗаказыДополнительнаяИнформацияРасширеннаяПодсказка" id="200"/>
+				</LabelField>
+				<LabelField name="ЗаказыЖелаемаяДатаОтгрузки" id="56">
+					<DataPath>Заказы.ЖелаемаяДатаОтгрузки</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыЖелаемаяДатаОтгрузкиКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="ЗаказыЖелаемаяДатаОтгрузкиРасширеннаяПодсказка" id="201"/>
+				</LabelField>
+				<LabelField name="ЗаказыКартаЛояльности" id="58">
+					<DataPath>Заказы.КартаЛояльности</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыКартаЛояльностиКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ЗаказыКартаЛояльностиРасширеннаяПодсказка" id="202"/>
+				</LabelField>
+				<LabelField name="ЗаказыКасса" id="60">
+					<DataPath>Заказы.Касса</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыКассаКонтекстноеМеню" id="61"/>
+					<ExtendedTooltip name="ЗаказыКассаРасширеннаяПодсказка" id="203"/>
+				</LabelField>
+				<LabelField name="ЗаказыКомментарий" id="62">
+					<DataPath>Заказы.Комментарий</DataPath>
+					<ContextMenu name="ЗаказыКомментарийКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ЗаказыКомментарийРасширеннаяПодсказка" id="204"/>
+				</LabelField>
+				<LabelField name="ЗаказыМаркетинговоеМероприятие" id="70">
+					<DataPath>Заказы.МаркетинговоеМероприятие</DataPath>
+					<ContextMenu name="ЗаказыМаркетинговоеМероприятиеКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="ЗаказыМаркетинговоеМероприятиеРасширеннаяПодсказка" id="205"/>
+				</LabelField>
+				<LabelField name="ЗаказыМаршрутТорговогоПредставителя" id="74">
+					<DataPath>Заказы.МаршрутТорговогоПредставителя</DataPath>
+					<ContextMenu name="ЗаказыМаршрутТорговогоПредставителяКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="ЗаказыМаршрутТорговогоПредставителяРасширеннаяПодсказка" id="206"/>
+				</LabelField>
+				<LabelField name="ЗаказыОтветственныйЗаГруз" id="149">
+					<DataPath>Заказы.ОтветственныйЗаГруз</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ответственный за груз</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаказыОтветственныйЗаГрузКонтекстноеМеню" id="150"/>
+					<ExtendedTooltip name="ЗаказыОтветственныйЗаГрузРасширеннаяПодсказка" id="207"/>
+				</LabelField>
+				<LabelField name="ЗаказыМенеджер" id="76">
+					<DataPath>Заказы.Менеджер</DataPath>
+					<ContextMenu name="ЗаказыМенеджерКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ЗаказыМенеджерРасширеннаяПодсказка" id="208"/>
+				</LabelField>
+				<LabelField name="ЗаказыНазначениеПродукции" id="78">
+					<DataPath>Заказы.НазначениеПродукции</DataPath>
+					<ContextMenu name="ЗаказыНазначениеПродукцииКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="ЗаказыНазначениеПродукцииРасширеннаяПодсказка" id="209"/>
+				</LabelField>
+				<LabelField name="ЗаказыНалогообложениеНДС" id="80">
+					<DataPath>Заказы.НалогообложениеНДС</DataPath>
+					<ContextMenu name="ЗаказыНалогообложениеНДСКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="ЗаказыНалогообложениеНДСРасширеннаяПодсказка" id="210"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыНеОтгружатьЧастями" id="82">
+					<DataPath>Заказы.НеОтгружатьЧастями</DataPath>
+					<Visible>false</Visible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыНеОтгружатьЧастямиКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="ЗаказыНеОтгружатьЧастямиРасширеннаяПодсказка" id="211"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыНомерПоДаннымКлиента" id="84">
+					<DataPath>Заказы.НомерПоДаннымКлиента</DataPath>
+					<ContextMenu name="ЗаказыНомерПоДаннымКлиентаКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ЗаказыНомерПоДаннымКлиентаРасширеннаяПодсказка" id="212"/>
+				</LabelField>
+				<LabelField name="ЗаказыОрганизация" id="86">
+					<DataPath>Заказы.Организация</DataPath>
+					<ContextMenu name="ЗаказыОрганизацияКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="ЗаказыОрганизацияРасширеннаяПодсказка" id="213"/>
+				</LabelField>
+				<LabelField name="ЗаказыПартнер" id="88">
+					<DataPath>Заказы.Партнер</DataPath>
+					<ContextMenu name="ЗаказыПартнерКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="ЗаказыПартнерРасширеннаяПодсказка" id="214"/>
+				</LabelField>
+				<LabelField name="ЗаказыПодразделение" id="90">
+					<DataPath>Заказы.Подразделение</DataPath>
+					<ContextMenu name="ЗаказыПодразделениеКонтекстноеМеню" id="91"/>
+					<ExtendedTooltip name="ЗаказыПодразделениеРасширеннаяПодсказка" id="215"/>
+				</LabelField>
+				<LabelField name="ЗаказыПриоритет" id="92">
+					<DataPath>Заказы.Приоритет</DataPath>
+					<ContextMenu name="ЗаказыПриоритетКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="ЗаказыПриоритетРасширеннаяПодсказка" id="216"/>
+				</LabelField>
+				<LabelField name="ЗаказыСделка" id="94">
+					<DataPath>Заказы.Сделка</DataPath>
+					<Visible>false</Visible>
+					<ContextMenu name="ЗаказыСделкаКонтекстноеМеню" id="95"/>
+					<ExtendedTooltip name="ЗаказыСделкаРасширеннаяПодсказка" id="217"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыСкидкиРассчитаны" id="96">
+					<DataPath>Заказы.СкидкиРассчитаны</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыСкидкиРассчитаныКонтекстноеМеню" id="97"/>
+					<ExtendedTooltip name="ЗаказыСкидкиРассчитаныРасширеннаяПодсказка" id="218"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыСклад" id="98">
+					<DataPath>Заказы.Склад</DataPath>
+					<ContextMenu name="ЗаказыСкладКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="ЗаказыСкладРасширеннаяПодсказка" id="219"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыСогласован" id="100">
+					<DataPath>Заказы.Согласован</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыСогласованКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="ЗаказыСогласованРасширеннаяПодсказка" id="220"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыСоглашение" id="102">
+					<DataPath>Заказы.Соглашение</DataPath>
+					<ContextMenu name="ЗаказыСоглашениеКонтекстноеМеню" id="103"/>
+					<ExtendedTooltip name="ЗаказыСоглашениеРасширеннаяПодсказка" id="221"/>
+				</LabelField>
+				<LabelField name="ЗаказыСтатус" id="104">
+					<DataPath>Заказы.Статус</DataPath>
+					<ContextMenu name="ЗаказыСтатусКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="ЗаказыСтатусРасширеннаяПодсказка" id="222"/>
+				</LabelField>
+				<LabelField name="ЗаказыСтоимостьПоддонов" id="106">
+					<DataPath>Заказы.СтоимостьПоддонов</DataPath>
+					<ContextMenu name="ЗаказыСтоимостьПоддоновКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="ЗаказыСтоимостьПоддоновРасширеннаяПодсказка" id="223"/>
+				</LabelField>
+				<LabelField name="ЗаказыСтоимостьСтикера" id="108">
+					<DataPath>Заказы.СтоимостьСтикера</DataPath>
+					<ContextMenu name="ЗаказыСтоимостьСтикераКонтекстноеМеню" id="109"/>
+					<ExtendedTooltip name="ЗаказыСтоимостьСтикераРасширеннаяПодсказка" id="224"/>
+				</LabelField>
+				<LabelField name="ЗаказыСуммаАвансаДоОбеспечения" id="110">
+					<DataPath>Заказы.СуммаАвансаДоОбеспечения</DataPath>
+					<ContextMenu name="ЗаказыСуммаАвансаДоОбеспеченияКонтекстноеМеню" id="111"/>
+					<ExtendedTooltip name="ЗаказыСуммаАвансаДоОбеспеченияРасширеннаяПодсказка" id="225"/>
+				</LabelField>
+				<LabelField name="ЗаказыСуммаПредоплатыДоОтгрузки" id="114">
+					<DataPath>Заказы.СуммаПредоплатыДоОтгрузки</DataPath>
+					<ContextMenu name="ЗаказыСуммаПредоплатыДоОтгрузкиКонтекстноеМеню" id="115"/>
+					<ExtendedTooltip name="ЗаказыСуммаПредоплатыДоОтгрузкиРасширеннаяПодсказка" id="226"/>
+				</LabelField>
+				<LabelField name="ЗаказыТипПродажи" id="116">
+					<DataPath>Заказы.ТипПродажи</DataPath>
+					<ContextMenu name="ЗаказыТипПродажиКонтекстноеМеню" id="117"/>
+					<ExtendedTooltip name="ЗаказыТипПродажиРасширеннаяПодсказка" id="227"/>
+				</LabelField>
+				<LabelField name="ЗаказыТорговаяТочка" id="118">
+					<DataPath>Заказы.ТорговаяТочка</DataPath>
+					<ContextMenu name="ЗаказыТорговаяТочкаКонтекстноеМеню" id="119"/>
+					<ExtendedTooltip name="ЗаказыТорговаяТочкаРасширеннаяПодсказка" id="228"/>
+				</LabelField>
+				<LabelField name="ЗаказыТранспортныеРасходы" id="120">
+					<DataPath>Заказы.ТранспортныеРасходы</DataPath>
+					<ContextMenu name="ЗаказыТранспортныеРасходыКонтекстноеМеню" id="121"/>
+					<ExtendedTooltip name="ЗаказыТранспортныеРасходыРасширеннаяПодсказка" id="229"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыФлВесПоддонов" id="122">
+					<DataPath>Заказы.ФлВесПоддонов</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыФлВесПоддоновКонтекстноеМеню" id="123"/>
+					<ExtendedTooltip name="ЗаказыФлВесПоддоновРасширеннаяПодсказка" id="230"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыФормаОплаты" id="124">
+					<DataPath>Заказы.ФормаОплаты</DataPath>
+					<ContextMenu name="ЗаказыФормаОплатыКонтекстноеМеню" id="125"/>
+					<ExtendedTooltip name="ЗаказыФормаОплатыРасширеннаяПодсказка" id="231"/>
+				</LabelField>
+				<LabelField name="ЗаказыХозяйственнаяОперация" id="126">
+					<DataPath>Заказы.ХозяйственнаяОперация</DataPath>
+					<ContextMenu name="ЗаказыХозяйственнаяОперацияКонтекстноеМеню" id="127"/>
+					<ExtendedTooltip name="ЗаказыХозяйственнаяОперацияРасширеннаяПодсказка" id="232"/>
+				</LabelField>
+				<CheckBoxField name="ЗаказыЦенаВключаетНДС" id="128">
+					<DataPath>Заказы.ЦенаВключаетНДС</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаказыЦенаВключаетНДСКонтекстноеМеню" id="129"/>
+					<ExtendedTooltip name="ЗаказыЦенаВключаетНДСРасширеннаяПодсказка" id="233"/>
+				</CheckBoxField>
+				<LabelField name="ЗаказыЯзыкНаименования" id="130">
+					<DataPath>Заказы.ЯзыкНаименования</DataPath>
+					<ContextMenu name="ЗаказыЯзыкНаименованияКонтекстноеМеню" id="131"/>
+					<ExtendedTooltip name="ЗаказыЯзыкНаименованияРасширеннаяПодсказка" id="234"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Отчет" id="1">
+			<Type>
+				<v8:Type>cfg:ExternalReportObject.РеестрЗаказов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Заказы" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ДокументЗаказКлиента.Ссылка,
+	ДокументЗаказКлиента.ПометкаУдаления,
+	ДокументЗаказКлиента.Номер,
+	ДокументЗаказКлиента.Дата,
+	ДокументЗаказКлиента.Проведен,
+	ДокументЗаказКлиента.Автор,
+	ДокументЗаказКлиента.АвторасчетНДС,
+	ДокументЗаказКлиента.АдресДоставки,
+	ДокументЗаказКлиента.БанковскийСчет,
+	ДокументЗаказКлиента.БанковскийСчетГрузоотправителя,
+	ДокументЗаказКлиента.БанковскийСчетГрузополучателя,
+	ДокументЗаказКлиента.БанковскийСчетКонтрагента,
+	ДокументЗаказКлиента.Валюта,
+	ДокументЗаказКлиента.ВидСписанияБрака,
+	ДокументЗаказКлиента.ВидТранспорта,
+	ДокументЗаказКлиента.ГрафикОплаты,
+	ДокументЗаказКлиента.Грузоотправитель,
+	ДокументЗаказКлиента.Грузополучатель,
+	ДокументЗаказКлиента.ГруппаФинансовогоУчета,
+	ДокументЗаказКлиента.ДатаОтгрузки,
+	ДокументЗаказКлиента.ДатаПоДаннымКлиента,
+	ДокументЗаказКлиента.ДатаСогласования,
+	ДокументЗаказКлиента.ДетализацияБрака,
+	ДокументЗаказКлиента.Договор,
+	ДокументЗаказКлиента.ДокументОснование,
+	ДокументЗаказКлиента.ДополнительнаяИнформация,
+	ДокументЗаказКлиента.ЖелаемаяДатаОтгрузки,
+	ДокументЗаказКлиента.КартаЛояльности,
+	ДокументЗаказКлиента.Касса,
+	ДокументЗаказКлиента.Комментарий,
+	ДокументЗаказКлиента.Контрагент,
+	ДокументЗаказКлиента.МаксимальноеКоличествоВЗаказе,
+	ДокументЗаказКлиента.МаксимальныйКодСтроки,
+	ДокументЗаказКлиента.МаркетинговоеМероприятие,
+	ДокументЗаказКлиента.МаршрутТорговогоПредставителя,
+	ДокументЗаказКлиента.Менеджер,
+	ДокументЗаказКлиента.НазначениеПродукции,
+	ДокументЗаказКлиента.НалогообложениеНДС,
+	ДокументЗаказКлиента.НеОтгружатьЧастями,
+	ДокументЗаказКлиента.НомерПоДаннымКлиента,
+	ДокументЗаказКлиента.Организация,
+	ДокументЗаказКлиента.Партнер,
+	ДокументЗаказКлиента.Подразделение,
+	ДокументЗаказКлиента.Приоритет,
+	ДокументЗаказКлиента.Сделка,
+	ДокументЗаказКлиента.СкидкиРассчитаны,
+	ДокументЗаказКлиента.Склад,
+	ДокументЗаказКлиента.Согласован,
+	ДокументЗаказКлиента.Соглашение,
+	ДокументЗаказКлиента.Статус,
+	ДокументЗаказКлиента.СтоимостьПоддонов,
+	ДокументЗаказКлиента.СтоимостьСтикера,
+	ДокументЗаказКлиента.СуммаАвансаДоОбеспечения,
+	ДокументЗаказКлиента.СуммаДокумента,
+	ДокументЗаказКлиента.СуммаПредоплатыДоОтгрузки,
+	ДокументЗаказКлиента.ТипПродажи,
+	ДокументЗаказКлиента.ТорговаяТочка,
+	ДокументЗаказКлиента.ТранспортныеРасходы,
+	ДокументЗаказКлиента.ФлВесПоддонов,
+	ДокументЗаказКлиента.ФормаОплаты,
+	ДокументЗаказКлиента.ХозяйственнаяОперация,
+	ДокументЗаказКлиента.ЦенаВключаетНДС,
+	ДокументЗаказКлиента.ЯзыкНаименования,
+	МАКСИМУМ(ЕСТЬNULL(МаршрутныйЛистОтгрузки.Ссылка, ЗНАЧЕНИЕ(Документ.МаршрутныйЛист.ПустаяСсылка))) КАК МаршрутныйЛист,
+	МАКСИМУМ(ЕСТЬNULL(МаршрутныйЛистОтгрузки.Ссылка.Проведен, ЛОЖЬ)) КАК МаршрутныйЛистПроведен,
+	МАКСИМУМ(ЕСТЬNULL(МаршрутныйЛистОтгрузки.Ссылка.Статус, ЗНАЧЕНИЕ(Перечисление.СтатусыЗаказовКлиентов.ПустаяСсылка))) КАК МаршрутныйЛистСтатус,
+	ДокументЗаказКлиента.ТорговаяТочка.Адрес КАК АдресТорговойТочки,
+	//{ПОА 2026 Дата отгрузки МЛ берется из шапки или из строки МЛ (реквизит ПоложениеДатыОтгрузкиПлан), расчет - во вложенном запросе ниже
+	//МАКСИМУМ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) КАК ДатаОтгрузкиМЛ,
+	МАКСИМУМ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) КАК ДатаОтгрузкиМЛ,
+	//}ПОА 2026
+	СУММА(ЗаказКлиентаТовары.Количество * ЕСТЬNULL(ЗаказКлиентаТовары.Номенклатура.ВесБрутто, 0)) КАК ВесБрутто,
+	МАКСИМУМ(МаршрутныйЛистОтгрузки.Ссылка.ОтветственныйЗаГруз) КАК ОтветственныйЗаГруз,
+	//{ПОА 2026 День недели считается по той же дате; пустая дата давала ложный "Пнд"; "Sunday" заменено на "Вск"
+	//МАКСИМУМ(ВЫБОР
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 1
+				//ТОГДА "Пнд"
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 2
+				//ТОГДА "Втр"
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 3
+				//ТОГДА "Срд"
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 4
+				//ТОГДА "Чтв"
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 5
+				//ТОГДА "Птн"
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 6
+				//ТОГДА "Сбт"
+			//КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.Ссылка.ДатаОтгрузки) = 7
+				//ТОГДА "Sunday"
+			//ИНАЧЕ " - "
+		//КОНЕЦ) КАК ДеньОтгрузки,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ЕСТЬNULL(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ, ДАТАВРЕМЯ(1, 1, 1)) = ДАТАВРЕМЯ(1, 1, 1)
+				ТОГДА " - "
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 1
+				ТОГДА "Пнд"
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 2
+				ТОГДА "Втр"
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 3
+				ТОГДА "Срд"
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 4
+				ТОГДА "Чтв"
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 5
+				ТОГДА "Птн"
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 6
+				ТОГДА "Сбт"
+			КОГДА ДЕНЬНЕДЕЛИ(МаршрутныйЛистОтгрузки.ДатаОтгрузкиМЛ) = 7
+				ТОГДА "Вск"
+			ИНАЧЕ " - "
+		КОНЕЦ) КАК ДеньОтгрузки,
+	//}ПОА 2026
+	МАКСИМУМ(МаршрутныйЛистОтгрузки.Накладная) КАК Накладная
+ИЗ
+	Документ.ЗаказКлиента КАК ДокументЗаказКлиента
+		//{ПОА 2026 Вложенный запрос вместо таблицы: вычисляет дату отгрузки по каждой строке МЛ
+		//ЛЕВОЕ СОЕДИНЕНИЕ Документ.МаршрутныйЛист.Отгрузки КАК МаршрутныйЛистОтгрузки
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ОтгрузкиМЛ.Ссылка КАК Ссылка,
+			ОтгрузкиМЛ.Заказ КАК Заказ,
+			ОтгрузкиМЛ.Накладная КАК Накладная,
+			ВЫБОР
+				КОГДА ОтгрузкиМЛ.Ссылка.ПоложениеДатыОтгрузкиПлан = ЗНАЧЕНИЕ(Перечисление.ПоложениеРеквизитаНаФорме.ВТабличнойЧасти)
+						И ОтгрузкиМЛ.ПлановаяДатаПогрузки &gt; ДАТАВРЕМЯ(1, 1, 1)
+					ТОГДА ОтгрузкиМЛ.ПлановаяДатаПогрузки
+				ИНАЧЕ ОтгрузкиМЛ.Ссылка.ДатаОтгрузки
+			КОНЕЦ КАК ДатаОтгрузкиМЛ
+		ИЗ
+			Документ.МаршрутныйЛист.Отгрузки КАК ОтгрузкиМЛ) КАК МаршрутныйЛистОтгрузки
+		//}ПОА 2026
+		ПО ДокументЗаказКлиента.Ссылка = МаршрутныйЛистОтгрузки.Заказ
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ЗаказКлиента.Товары КАК ЗаказКлиентаТовары
+		ПО ДокументЗаказКлиента.Ссылка = ЗаказКлиентаТовары.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	ДокументЗаказКлиента.Ссылка,
+	ДокументЗаказКлиента.ПометкаУдаления,
+	ДокументЗаказКлиента.Номер,
+	ДокументЗаказКлиента.Дата,
+	ДокументЗаказКлиента.Проведен,
+	ДокументЗаказКлиента.Автор,
+	ДокументЗаказКлиента.АвторасчетНДС,
+	ДокументЗаказКлиента.АдресДоставки,
+	ДокументЗаказКлиента.БанковскийСчет,
+	ДокументЗаказКлиента.БанковскийСчетГрузоотправителя,
+	ДокументЗаказКлиента.БанковскийСчетГрузополучателя,
+	ДокументЗаказКлиента.БанковскийСчетКонтрагента,
+	ДокументЗаказКлиента.Валюта,
+	ДокументЗаказКлиента.ВидСписанияБрака,
+	ДокументЗаказКлиента.ВидТранспорта,
+	ДокументЗаказКлиента.ГрафикОплаты,
+	ДокументЗаказКлиента.Грузоотправитель,
+	ДокументЗаказКлиента.Грузополучатель,
+	ДокументЗаказКлиента.ГруппаФинансовогоУчета,
+	ДокументЗаказКлиента.ДатаОтгрузки,
+	ДокументЗаказКлиента.ДатаПоДаннымКлиента,
+	ДокументЗаказКлиента.ДатаСогласования,
+	ДокументЗаказКлиента.ДетализацияБрака,
+	ДокументЗаказКлиента.Договор,
+	ДокументЗаказКлиента.ДокументОснование,
+	ДокументЗаказКлиента.ДополнительнаяИнформация,
+	ДокументЗаказКлиента.ЖелаемаяДатаОтгрузки,
+	ДокументЗаказКлиента.КартаЛояльности,
+	ДокументЗаказКлиента.Касса,
+	ДокументЗаказКлиента.Комментарий,
+	ДокументЗаказКлиента.Контрагент,
+	ДокументЗаказКлиента.МаксимальноеКоличествоВЗаказе,
+	ДокументЗаказКлиента.МаксимальныйКодСтроки,
+	ДокументЗаказКлиента.МаркетинговоеМероприятие,
+	ДокументЗаказКлиента.МаршрутТорговогоПредставителя,
+	ДокументЗаказКлиента.Менеджер,
+	ДокументЗаказКлиента.НазначениеПродукции,
+	ДокументЗаказКлиента.НалогообложениеНДС,
+	ДокументЗаказКлиента.НеОтгружатьЧастями,
+	ДокументЗаказКлиента.НомерПоДаннымКлиента,
+	ДокументЗаказКлиента.Организация,
+	ДокументЗаказКлиента.Партнер,
+	ДокументЗаказКлиента.Подразделение,
+	ДокументЗаказКлиента.Приоритет,
+	ДокументЗаказКлиента.Сделка,
+	ДокументЗаказКлиента.СкидкиРассчитаны,
+	ДокументЗаказКлиента.Склад,
+	ДокументЗаказКлиента.Согласован,
+	ДокументЗаказКлиента.Соглашение,
+	ДокументЗаказКлиента.Статус,
+	ДокументЗаказКлиента.СтоимостьПоддонов,
+	ДокументЗаказКлиента.СтоимостьСтикера,
+	ДокументЗаказКлиента.СуммаАвансаДоОбеспечения,
+	ДокументЗаказКлиента.СуммаДокумента,
+	ДокументЗаказКлиента.СуммаПредоплатыДоОтгрузки,
+	ДокументЗаказКлиента.ТипПродажи,
+	ДокументЗаказКлиента.ТорговаяТочка,
+	ДокументЗаказКлиента.ТранспортныеРасходы,
+	ДокументЗаказКлиента.ФлВесПоддонов,
+	ДокументЗаказКлиента.ФормаОплаты,
+	ДокументЗаказКлиента.ХозяйственнаяОперация,
+	ДокументЗаказКлиента.ЦенаВключаетНДС,
+	ДокументЗаказКлиента.ЯзыкНаименования,
+	ДокументЗаказКлиента.ТорговаяТочка.Адрес</QueryText>
+				<MainTable>Document.ЗаказКлиента</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ЭлементОтбораМЛ" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Элемент отбора МЛ</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ЭлементОтбораОрганизация" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Элемент отбора организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Заказы</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Заказы.МаршрутныйЛист</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Документ.МаршрутныйЛист.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:Green</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+				<dcsset:presentation xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Имеется маршрутный лист</v8:content>
+					</v8:item>
+				</dcsset:presentation>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Заказы</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ЗаказыМаршрутныйЛист</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ЗаказыДата</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ЗаказыСсылка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Заказы.МаршрутныйЛистСтатус</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СтатусыЗаказовКлиентов.Закрыт</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:LightGray</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Отображать</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+				<dcsset:presentation xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Маршрутный лист закрыт</v8:content>
+					</v8:item>
+				</dcsset:presentation>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Parameters>
+		<Parameter name="ТекущаяСсылка">
+			<Type>
+				<v8:Type>cfg:DocumentRef.ЗаказКлиента</v8:Type>
+			</Type>
+		</Parameter>
+	</Parameters>
+</Form>
