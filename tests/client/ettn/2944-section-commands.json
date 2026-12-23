@@ -1,0 +1,22 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickElement","automationName":"Логистика","timeoutSeconds":10},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickRelative","x":0.056,"y":0.4346,"name":"katottg"},
+ {"type":"wait","milliseconds":3500},
+ {"type":"screenshot","file":"katottg.png"},
+ {"type":"clickRelative","x":0.056,"y":0.4169,"name":"journal"},
+ {"type":"wait","milliseconds":3000},
+ {"type":"screenshot","file":"journal.png"},
+ {"type":"clickRelative","x":0.056,"y":0.4523,"name":"keys"},
+ {"type":"wait","milliseconds":3000},
+ {"type":"screenshot","file":"keys.png"},
+ {"type":"clickRelative","x":0.4043,"y":0.1681,"name":"services"},
+ {"type":"wait","milliseconds":3000},
+ {"type":"screenshot","file":"services.png"},
+ {"type":"clickRelative","x":0.056,"y":0.47,"name":"refresh"},
+ {"type":"wait","milliseconds":25000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"refresh.png"}
+]}
