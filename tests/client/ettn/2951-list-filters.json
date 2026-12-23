@@ -1,0 +1,15 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"screenshot","file":"all.png"},
+ {"type":"clickElement","automationName":"Архив","timeoutSeconds":10,"name":"archive"},
+ {"type":"wait","milliseconds":2500},
+ {"type":"screenshot","file":"archive.png"},
+ {"type":"clickElement","automationName":"В работе","timeoutSeconds":10,"name":"inwork"},
+ {"type":"wait","milliseconds":2500},
+ {"type":"screenshot","file":"inwork.png"},
+ {"type":"clickElement","automationName":"Логистика","timeoutSeconds":10,"name":"section"},
+ {"type":"wait","milliseconds":3000},
+ {"type":"screenshot","file":"section.png"},
+ {"type":"dumpUi"}
+]}
