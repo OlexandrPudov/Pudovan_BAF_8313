@@ -1,0 +1,15 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickRelative","x":650,"y":502,"name":"row2"},
+ {"type":"wait","milliseconds":600},
+ {"type":"sendKeys","keys":"{F2}"},
+ {"type":"wait","milliseconds":600},
+ {"type":"sendKeys","keys":"000006711{TAB}"},
+ {"type":"wait","milliseconds":2000},
+ {"type":"sendKeys","keys":"{ESC}"},
+ {"type":"clickElement","automationName":"Записать","timeoutSeconds":10,"name":"save"},
+ {"type":"wait","milliseconds":9000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"saved.png"}
+]}
