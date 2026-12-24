@@ -1,0 +1,11 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickElement","automationName":"BI.00009946 Номер","timeoutSeconds":10,"name":"row"},
+ {"type":"sendKeys","keys":"^{HOME}"},
+ {"type":"wait","milliseconds":2000},
+ {"type":"screenshot","file":"top.png"},
+ {"type":"sendKeys","keys":"{PGDN}{PGDN}{PGDN}"},
+ {"type":"wait","milliseconds":2000},
+ {"type":"screenshot","file":"page3.png"}
+]}
