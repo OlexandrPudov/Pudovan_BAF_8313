@@ -1,0 +1,20 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickElement","automationName":"Создать на основании","timeoutSeconds":10,"name":"open-menu"},
+ {"type":"sendKeys","keys":"{DOWN}"},
+ {"type":"wait","milliseconds":1000},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"create"},
+ {"type":"wait","milliseconds":14000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"created.png"},
+ {"type":"clickElement","automationName":"OK","timeoutSeconds":5,"name":"close-result"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickElement","automationName":"Создать на основании","timeoutSeconds":10,"name":"open-menu-2"},
+ {"type":"sendKeys","keys":"{DOWN}"},
+ {"type":"wait","milliseconds":1000},
+ {"type":"clickElement","automationName":"е-ТТН","timeoutSeconds":5,"name":"repeat"},
+ {"type":"wait","milliseconds":7000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"repeated.png"}
+]}
