@@ -1,0 +1,14 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickElement","automationName":"BI.00009867 Номер","timeoutSeconds":10,"name":"row"},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":5000},
+ {"type":"clickElement","automationName":"Обновить статус","timeoutSeconds":10,"name":"refresh"},
+ {"type":"wait","milliseconds":7000},
+ {"type":"screenshot","file":"refreshed.png"},
+ {"type":"clickElement","automationName":"Подписи","timeoutSeconds":10,"name":"tab-signatures"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"signatures.png"}
+]}
