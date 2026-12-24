@@ -1,0 +1,17 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickElement","automationName":"BI.00009867 Номер","timeoutSeconds":10,"name":"row"},
+ {"type":"sendKeys","keys":"{ENTER}"},
+ {"type":"wait","milliseconds":5000},
+ {"type":"screenshot","file":"opened.png"},
+ {"type":"clickElement","automationName":"Перезаполнить из МЛ","timeoutSeconds":10,"name":"refill"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickElement","automationName":"Да","timeoutSeconds":5,"name":"yes"},
+ {"type":"wait","milliseconds":4000},
+ {"type":"screenshot","file":"refilled.png"},
+ {"type":"clickElement","automationName":"Записать","timeoutSeconds":10,"name":"save"},
+ {"type":"wait","milliseconds":10000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"saved.png"}
+]}
