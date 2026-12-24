@@ -1,0 +1,22 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"clickElement","automationName":"Транспорт","timeoutSeconds":10,"name":"tab-transport"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickRelative","x":925,"y":616,"name":"trailer-type"},
+ {"type":"wait","milliseconds":600},
+ {"type":"sendKeys","keys":"Причеп{TAB}"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickRelative","x":625,"y":641,"name":"trailer-make"},
+ {"type":"wait","milliseconds":600},
+ {"type":"sendKeys","keys":"Тест{TAB}"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"clickRelative","x":955,"y":641,"name":"trailer-model"},
+ {"type":"wait","milliseconds":600},
+ {"type":"sendKeys","keys":"Тест{TAB}"},
+ {"type":"wait","milliseconds":1500},
+ {"type":"screenshot","file":"transport.png"}, {"type":"clickElement","automationName":"Записать","timeoutSeconds":10,"name":"save"},
+ {"type":"wait","milliseconds":9000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"saved.png"}
+]}

@@ -1,0 +1,9 @@
+{"actions":[
+ {"type":"dismissWindow","title":"Резервное копирование","timeoutSeconds":4},
+ {"type":"wait","milliseconds":2500},
+ {"type":"screenshot","file":"opened.png"},
+ {"type":"clickElement","automationName":"Записать","timeoutSeconds":10,"name":"save"},
+ {"type":"wait","milliseconds":9000},
+ {"type":"dumpUi"},
+ {"type":"screenshot","file":"saved.png"}
+]}
